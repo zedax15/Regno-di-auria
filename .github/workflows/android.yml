@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,9 +29,18 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
-      - name: Upload APK
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Regno-di-Auria.apk
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: regno-di-auria-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: Regno-di-Auria.apk
+      - name: Publish public release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ultima-versione
+          name: Regno di Auria - ultima versione
+          body: Scarica Regno-di-Auria.apk e installalo sul telefono Android.
+          files: Regno-di-Auria.apk
           
