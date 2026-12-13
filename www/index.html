@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>Regno di Auria — Fisica Vera, Grafica Bellissima</title>
+<title>Regno di Auria — Fisica Vera, Arrampicata Facile, Grafica Bellissima</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#f7c873; }
@@ -223,8 +223,9 @@
     -webkit-overflow-scrolling:touch; padding-right:2px; }
   #startOverlay .bigbtn { flex:0 0 auto; align-self:center; margin-top:12px; }
   #endOverlay { display:none; }
-  #errBox { position:fixed; z-index:99; left:10px; right:10px; top:10px; display:none; background:#7a1010; color:#fff; border-radius:12px;
-    padding:12px 14px; font-size:14px; font-weight:700; white-space:pre-wrap; }
+  #errBox { position:fixed; z-index:99; left:50%; transform:translateX(-50%); top:calc(12px + env(safe-area-inset-top,0px));
+    display:none; background:linear-gradient(180deg,#2e7d46,#1e5c3a); color:#fff7dd; border:2.5px solid #ffd94d; border-radius:999px;
+    padding:12px 22px; font-size:16px; font-weight:900; text-align:center; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.45); }
   #vignette { position:fixed; inset:0; z-index:5; pointer-events:none;
     background:radial-gradient(ellipse at center,transparent 68%,rgba(10,16,26,.22) 100%); }
   #grade { position:fixed; inset:0; z-index:4; pointer-events:none;
@@ -396,9 +397,9 @@
   <div class="card">
    <div id="startScroll">
     <h1>REGNO DI AURIA</h1>
-    <div class="newBanner">★ FISICA VERA 🧱 GRAFICA BELLISSIMA ✨ ERBA VERA 🌿 MONTAGNE VERE 🏔 MOUSE PC 🖱</div>
+    <div class="newBanner">★ FISICA VERA 🧱 ARRAMPICATA FACILE 🧗 SACRARIO DEL VENTO BASSO 🌬 GRAFICA BELLISSIMA ✨</div>
     <h2>AVVENTURA 3D OPEN WORLD</h2>
-    <div class="newChips"><span>🏠 Ti svegli in una casa sull'isola</span><span>⚔🛡 Spade e scudi cadono dai mostri</span><span>🌿 Erba vera densa che ondeggia e si piega ai passi</span><span>🌸 Fiori veri con steli nei prati</span><span>🏔 Montagne vere: creste, rocce a strati e neve scintillante</span><span>🛑 L’eroe sta fermo se non tocchi niente</span><span>🥾 Cammini libero: niente blocchi da sassi piccoli o gradini, li sali da solo</span><span>🥾 Sentiero della Vetta a tornanti</span><span>☀ Cielo, nuvole, uccelli e luce dorata</span><span>💧 Lago con riflessi e scintillii</span><span>⛩ Sacrari luminosi con cartello d’aiuto</span><span>🧱 Fisica vera corretta: piattaforme e pilastri solidi, ci sali sopra e ci stai sopra</span><span>🧗 Tieni premuto SCALA: ti arrampichi davvero su pareti, torri, case e montagne</span><span>🦄 Lumi, l'unicorno arcobaleno</span><span>🐢 Ondina, la tartaruga gigante</span><span>🐉 Lumen, il drago di cristallo</span><span>🦊 Fiammetta, la volpe luminosa</span><span>🪂 Paravela da conquistare</span><span>📜 Più di 110 missioni</span><span>⚡ Nitida e fluida sul telefono</span><span>🖱 PC: clic attacca · tasto destro tieni premuto = scala · rotella zoom</span><span>🧱 Colossi, casse, recinti e grandi rocce sono solidi veri</span></div>
+    <div class="newChips"><span>🏠 Ti svegli in una casa sull'isola</span><span>⚔🛡 Spade e scudi cadono dai mostri</span><span>🌿 Erba vera densa che ondeggia e si piega ai passi</span><span>🌸 Fiori veri con steli nei prati</span><span>🏔 Montagne vere: creste, rocce a strati e neve scintillante</span><span>🛑 L’eroe sta fermo se non tocchi niente</span><span>🥾 Cammini libero: niente blocchi da sassi piccoli o gradini, li sali da solo</span><span>🥾 Sentiero della Vetta a tornanti</span><span>☀ Cielo, nuvole, uccelli e luce dorata</span><span>💧 Lago con riflessi e scintillii</span><span>⛩ Sacrari luminosi con cartello d’aiuto</span><span>🧱 Fisica vera: piattaforme e pilastri solidi, ci sali sopra e ci stai sopra</span><span>🌬 Sacrario del Vento abbassato: tre gradini larghi e sfere basse, si sale camminando</span><span>🧗 Tieni premuto SCALA: ti arrampichi davvero su pareti, torri, case e montagne</span><span>🦄 Lumi, l'unicorno arcobaleno</span><span>🐢 Ondina, la tartaruga gigante</span><span>🐉 Lumen, il drago di cristallo</span><span>🦊 Fiammetta, la volpe luminosa</span><span>🪂 Paravela da conquistare</span><span>📜 Più di 110 missioni</span><span>⚡ Nitida e fluida sul telefono</span><span>🖱 PC: clic attacca · tasto destro tieni premuto = scala · rotella zoom</span><span>🧱 Colossi, casse, recinti e grandi rocce sono solidi veri</span></div>
     <p>Ti svegli <b>nel letto di una casetta 🏠 sull'Isola del Risveglio 🏝</b>, alta sopra le nuvole, <b>disarmato</b>: esci dalla porta, esplora l'isola, supera le <b>tre Prove</b> e conquista la <b>paravela 🪂</b>. <b>Spade, scudi e altre armi ⚔🛡 cadono dai mostri sconfitti</b>: raccoglili da terra! Grafica <b>✨ nitida e fluida</b> che si regola da sola sul tuo telefono e <b>🔊 voce narrante</b> in italiano che racconta la storia.</p>
     <p class="mission">✦ Storia principale: Capitolo 1 — Il risveglio nella casetta ✦<br>
     <span style="font-weight:700;font-size:13.5px">Supera le 3 Prove dell'Isola, prendi la paravela e vola nel regno: Saggio, 6 Torri, 3 Sacrari, Colossi… poi la Cripta per il Capitolo 6 e la Festa della Luce! Nel diario 📜 più di 110 missioni, col Capitolo 7: Fiammetta 🦊 e il Boomerang 🪃, e il Capitolo 8: cavalca Lumen 🐉 il drago di cristallo e vola sulle Isole del Cielo! Poi il Capitolo 9: nel Cerchio di Pietre 🎵 ascolta la melodia antica, ripetila con le 7 Pietre Musicali e conquista l'Ocarina di Auria 🪈! E il Capitolo 10: al Molo delle Perle cavalca Ondina 🐢, la tartaruga gigante, raccogli le 6 Perle del Lago 🦪 e attraversa i Cerchi di Bolle 🫧! Infine il Capitolo 11: al Prato Arcobaleno (sud-ovest, tra fattoria e funghi) cavalca Lumi 🦄, l'unicorno arcobaleno: salta, batti le ali per il doppio salto, raccogli i 7 Fiori Arcobaleno 🌈🌸 e attraversa i 6 Anelli in cielo! E ora la grafica è bellissima al 1000%: erba vera 🌿 densa con punte dorate che ondeggia col vento e si piega ai tuoi passi, fiori veri 🌸 con gli steli, montagne vere 🏔 con creste affilate, rocce a strati, ghiaioni e neve scintillante, uccelli nel cielo dorato e il Sentiero della Vetta a tornanti fino alla bandiera sulla cima! L'eroe sta fermo se non tocchi niente, cammina libero nei prati e nei sentieri senza restare bloccato da sassi piccoli, cespugli o gradini bassi (li sale da solo, senza saltare), e i sacrari sotterranei sono luminosi con un cartello d’aiuto all’ingresso. Ora la fisica è vera: nei sacrari sali sopra blocchi, gradini e piattaforme senza attraversarli (nel Sacrario del Vento sali sui pilastri dorati fino alle sfere!), e tenendo premuto 🧗 SCALA ti arrampichi davvero su pareti, torri e montagne.</span></p>
@@ -5221,9 +5222,27 @@ three/build/three.module.js:
 </script>
 <script>
 "use strict";
+/* Error shield: a child must never see a red technical banner.
+   Runtime hiccups are recovered silently by the frame loop; only a
+   boot failure shows a friendly retry card (never the raw message). */
+window.__auriaBootReady=false;
+window.__auriaErrors=0;
 window.addEventListener("error", function(e){
-  var b=document.getElementById("errBox"); b.style.display="block";
-  b.textContent="Ops, qualcosa si è rotto: "+(e.message||e.type);
+  window.__auriaErrors++;
+  if(e&&e.preventDefault)e.preventDefault();
+  if(window.__auriaBootReady)return; /* in-game: frame loop recovers */
+  var b=document.getElementById("errBox");
+  if(b){
+    b.style.display="block";
+    b.textContent="✦ Il Regno sta ancora svegliandosi… Tocca qui per riprovare ✦";
+    b.onclick=function(){location.reload();};
+  }
+  var btn=document.getElementById("btnStart");
+  if(btn){btn.disabled=false;btn.textContent="↻ RIPROVA A ENTRARE";}
+});
+window.addEventListener("unhandledrejection", function(e){
+  window.__auriaErrors++;
+  if(e&&e.preventDefault)e.preventDefault();
 });
 /* Fast start: let the browser paint the title screen (with the loading
    button) before building the whole world in one go. */
@@ -5428,9 +5447,9 @@ function collideObstacles(ent,radius){
          steps never stop the walk. Taller sides stay solid. */
       var rise=o.top-ent.y;
       if(rise<=0.42)continue; /* feet at/above the top: stand on it */
-      if(rise<=1.32&&!o.solidLow)continue; /* low/broad: step onto it.
+      if(rise<=1.48&&!o.solidLow)continue; /* low/broad: step onto it.
          solidLow (garden fence) stays a real barrier with a gate. */
-      var orad=o.r>2?o.r*0.96:(o.r<0.9?o.r*0.62:o.r*0.82);
+      var orad=o.r>2?o.r*0.94:(o.r<0.9?o.r*0.56:o.r*0.76);
       var rr2=orad+radius;
       var dx=ent.x-o.x,dz=ent.z-o.z;
       if(dx>rr2||dx<-rr2||dz>rr2||dz<-rr2)continue;
@@ -5464,10 +5483,10 @@ function groundAt(x,z,refY){
   if(platformGridBuiltFor===platforms.length){
     var cell=PLATFORM_GRID[Math.floor(x/PLATFORM_CELL)+","+Math.floor(z/PLATFORM_CELL)];
     if(cell)for(var i=0;i<cell.length;i++){var p=cell[i];
-      if(p.y<=refY+1.25 && dist2(x,z,p.x,p.z)<(p.r+0.25)*(p.r+0.25) && p.y>g)g=p.y;}
+      if(p.y<=refY+1.48 && dist2(x,z,p.x,p.z)<(p.r+0.25)*(p.r+0.25) && p.y>g)g=p.y;}
   }else{
     for(var j=0;j<platforms.length;j++){var q=platforms[j];
-      if(q.y<=refY+1.25 && dist2(x,z,q.x,q.z)<(q.r+0.25)*(q.r+0.25) && q.y>g)g=q.y;}
+      if(q.y<=refY+1.48 && dist2(x,z,q.x,q.z)<(q.r+0.25)*(q.r+0.25) && q.y>g)g=q.y;}
   }
   /* VERA FISICA: the top of every solid thing is a floor. Roofs,
      shrine tops, ruin pillars, big rocks, wells and low planters
@@ -5485,7 +5504,7 @@ function groundAt(x,z,refY){
       /* broad tops are stepped onto; narrow tops (fence post, sign,
          berry bush) only hold you when you land on them from above,
          so walking into them never teleports you on top. */
-      var maxStep=o.r>=0.72?1.25:0.55;
+      var maxStep=o.r>=0.72?1.48:0.62;
       if(o.top<=refY+maxStep&&o.top>=refY-2.4&&o.top>g+0.45&&
          dist2(x,z,o.x,o.z)<o.r*o.r*0.96)g=o.top;
     }
@@ -5514,18 +5533,18 @@ function groundAt(x,z,refY){
    costing ~30-40% less fill. Point lights are the other big cost:
    every active one is paid by every fragment on screen, so only the
    nearest few stay on. */
-var PIXEL_RATIOS=[2.05,1.9,1.7,1.5,1.32],SHADOW_EVERY=[4,5,7,10,14];
-var SHADOW_SIZES=[1280,1024,896,640,512];
+var PIXEL_RATIOS=[2.0,1.85,1.65,1.45,1.3],SHADOW_EVERY=[4,5,7,10,14];
+var SHADOW_SIZES=[1024,896,768,640,512];
 var SHADOW_RANGES=[42,38,34,30,26];
 var THIN_FACTORS=[0.9,0.7,0.5,0.34,0.2];       /* grass/flowers/bushes density */
 var LIGHT_BUDGETS=[3,3,2,2,1];                 /* active point lights (of 13) */
-var DETAIL_DISTS=[105,92,76,60,46];           /* grass/flower chunk view range */
-var TREE_DISTS=[300,270,235,200,165];           /* tree/rock chunk view range */
+var DETAIL_DISTS=[105,92,76,58,40];           /* grass/flower chunk view range */
+var TREE_DISTS=[300,270,235,195,140];           /* tree/rock chunk view range */
 var FOG_BASE=[0.00058,0.00068,0.00082,0.00102,0.00132]; /* clear vistas, gentle depth */
 var CLOUD_COUNTS=[22,18,14,10,6];
-var STATIC_DISTS=[150,135,118,100,82]; /* houses/props view range */
-var ENTITY_DISTS=[145,130,115,98,82]; /* animals/pickups view range */
-var MERGED_DISTS=[260,240,215,190,165]; /* merged static chunk range */
+var STATIC_DISTS=[150,135,118,96,68]; /* houses/props view range */
+var ENTITY_DISTS=[145,130,115,94,68]; /* animals/pickups view range */
+var MERGED_DISTS=[260,240,215,185,140]; /* merged static chunk range */
 var QUALITY={tier:0,mode:"auto", /* nitida automatica: adapts only if needed */
              acc:0,frames:0,good:0,fps:60,cooldown:0,age:0,showFps:false};
 /* Software rendering (no GPU) gets the lightest tier so the game still runs;
@@ -5555,7 +5574,7 @@ QUALITY.startTier=QUALITY.tier;
 function effectivePixelRatio(){
   if(SOFTWARE_GL)return 1.0; /* still sharp, never blurry */
   var cssPx=Math.max(1,window.innerWidth*window.innerHeight);
-  var budgetCap=Math.sqrt(2850000/cssPx);
+  var budgetCap=Math.sqrt(2400000/cssPx);
   /* PC monitors often report DPR 1: allow a little supersampling
      (up to 1.25x, inside the same pixel budget) so edges stay
      nitide on desktop, while phones keep their tier ratio. */
@@ -5984,7 +6003,7 @@ function grassCrossGeo(w,h){
 
 /* ============ terrain ============ */
 (function buildTerrain(){
-  var SIZE=470,SEG=320; /* fine mesh: real ridge silhouettes */
+  var SIZE=470,SEG=248; /* matches the 2-unit height grid: same ridges, ~40% fewer triangles */
   var geo=new THREE.PlaneGeometry(SIZE,SIZE,SEG,SEG);
   geo.rotateX(-Math.PI/2);
   var pos=geo.attributes.position;
@@ -7034,20 +7053,20 @@ function buildInterior(idx){
   if(idx===2){
     /* PUZZLE 3: platforms over the lava (one of them moves) */
     var platDefs=[
-      {x:0,z:4.6,y:0.55,move:0},
-      {x:-4.6,z:0.6,y:1.05,move:0},
-      {x:0,z:-3.2,y:1.55,move:3.6},
-      {x:5.0,z:-6.6,y:2.0,move:0}
+      {x:0,z:5.0,y:0.5,move:0},
+      {x:-3.8,z:1.2,y:0.95,move:0},
+      {x:0,z:-2.6,y:1.4,move:2.6},
+      {x:4.2,z:-6.0,y:1.85,move:0}
     ];
     platDefs.forEach(function(pd,i){
       var pg=new THREE.Group();pg.position.set(pd.x,pd.y,pd.z);g.add(pg);
-      var slab=new THREE.Mesh(new THREE.BoxGeometry(3.5,0.55,3.5),floorM);
+      var slab=new THREE.Mesh(new THREE.BoxGeometry(4.4,0.55,4.4),floorM);
       slab.position.y=-0.28;slab.receiveShadow=true;pg.add(slab);
-      var trim=new THREE.Mesh(new THREE.BoxGeometry(3.74,0.16,3.74),glowM);
+      var trim=new THREE.Mesh(new THREE.BoxGeometry(4.64,0.16,4.64),glowM);
       trim.position.y=-0.2;pg.add(trim);
       var spike=cone(1.15,1.7,0x6e5a7a,0,-1.35,0,pg,7);
       spike.rotation.x=Math.PI;
-      var pl=platform(pd.x,pd.z,1.75,1.75,pd.y);
+      var pl=platform(pd.x,pd.z,2.2,2.2,pd.y);
       if(pd.move){
         pl.move=pd.move;pl.baseX=cx+pd.x;pl.group=pg;pl.localX=pd.x;
         it.moving=pl;
@@ -7175,8 +7194,8 @@ function interiorGround(x,z,refY){
   var g=base;
   for(var i=0;i<it.platforms.length;i++){
     var p=it.platforms[i];
-    if(p.y<=refY+1.25&&x>=p.minX-0.28&&x<=p.maxX+0.28&&
-       z>=p.minZ-0.28&&z<=p.maxZ+0.28&&p.y>g)g=p.y;
+    if(p.y<=refY+1.48&&x>=p.minX-0.34&&x<=p.maxX+0.34&&
+       z>=p.minZ-0.34&&z<=p.maxZ+0.34&&p.y>g)g=p.y;
   }
   if(it.block&&refY>=1.2&&Math.abs(x-it.block.x)<1.33&&Math.abs(z-it.block.z)<1.33)
     g=Math.max(g,2.1);
@@ -7283,7 +7302,7 @@ function updateInterior(dt){
     var newLocalX=mp.localX+Math.sin(G.time*0.55)*mp.move;
     var delta=(it.cx+newLocalX)-(mp.baseX);
     mp.baseX=it.cx+newLocalX;
-    mp.minX=mp.baseX-1.75;mp.maxX=mp.baseX+1.75;
+    mp.minX=mp.baseX-2.2;mp.maxX=mp.baseX+2.2;
     if(mp.collider){mp.collider.minX=mp.minX;mp.collider.maxX=mp.maxX;}
     mp.group.position.x=newLocalX;
     if(G.grounded&&Math.abs(G.py-mp.y)<0.15&&
@@ -11500,7 +11519,7 @@ function updatePlayer(dt){
     if(G.exhausted){G.gliding=false;hero.glider.visible=false;toast("Stamina finita!","Il paravela si chiude!",1600);}
   }else if(G.climbing){
     speed=3.1;
-    drainStamina(4.2,dt); /* gentle: holding SCALA really gets you up */
+    drainStamina(3.3,dt); /* gentle: holding SCALA really gets you up */
     if(G.exhausted){G.climbing=false;toast("Stamina finita!","Scivoli giù dalla parete!",1600);}
   }else if(G.grounded&&(G.runToggle||keys.ShiftLeft||keys.ShiftRight||padRun)&&moving&&!G.exhausted){
     speed=G.riding?17.5:10.6*(G.upgrades.boots?1.15:1);sprinting=true;drainStamina(G.riding?6:13,dt);
@@ -11584,13 +11603,15 @@ function updatePlayer(dt){
     var gz=(heightAt(G.px,G.pz+1.3)-heightAt(G.px,G.pz-1.3))/2.6;
     var grad=mx*gx+mz*gz;
     var slopeHere=Math.sqrt(gx*gx+gz*gz);
-    if(wantClimb&&slopeHere>0.44&&(grad>0.22||!moving)){
+    if(wantClimb&&slopeHere>0.40){
+      /* holding SCALA on any real slope starts the climb at once,
+         whichever way the joystick points: always up the fall line */
       G.climbing=true;G.grounded=false;G.climbWall=null;
       var gl0=slopeHere||1;
-      vx=gx/gl0*3.1;vz=gz/gl0*3.1;G.velX=vx;G.velZ=vz;
+      vx=gx/gl0*3.4;vz=gz/gl0*3.4;G.velX=vx;G.velZ=vz;
       G.heading=Math.atan2(gx,gz);
       toast("🧗 Stai scalando!","Tieni premuto SCALA e guarda la stamina verde",1500);
-    }else if(moving&&grad>1.18){
+    }else if(moving&&grad>1.38){
         var gl=Math.sqrt(gx*gx+gz*gz)||1;
         var dot=(vx*gx+vz*gz)/gl;
         vx-=dot*gx/gl;vz-=dot*gz/gl;G.velX=vx;G.velZ=vz;
@@ -11600,13 +11621,15 @@ function updatePlayer(dt){
   /* climb a true wall: tower, house, shrine, big rock. Holding SCALA
      next to it grabs on and goes straight up; joystick left/right
      moves around it. Releasing SCALA lets go. */
-  if(wantClimb&&!G.climbing&&!inside){
+  if(wantClimb&&(!G.climbing||!G.climbWall)&&!inside){
+    /* grab a true wall even mid terrain-climb (mountain into tower,
+       slope into house): the wall climb then takes over cleanly */
     var nearObs=obstaclesNear(G.px,G.pz);
     for(var oi=0;oi<nearObs.length;oi++){
       var ob=nearObs[oi];
-      if(ob.disabled||ob.r<0.75||ob.top<G.py+1.55)continue;
+      if(ob.disabled||ob.r<0.58||ob.top<G.py+1.55)continue;
       var odx=G.px-ob.x,odz=G.pz-ob.z,od=Math.sqrt(odx*odx+odz*odz)||0.001;
-      if(od>ob.r+1.3)continue;
+      if(od>ob.r+1.75)continue;
       if(moving&&(mx*odx+mz*odz)/od>0.72)continue; /* clearly moving away */
       G.climbing=true;G.grounded=false;G.vy=0;
       G.climbWall={x:ob.x,z:ob.z,r:ob.r,top:ob.top,ang:Math.atan2(odx,odz)};
@@ -11632,8 +11655,8 @@ function updatePlayer(dt){
     for(var mi=0;mi<itM.platforms.length;mi++){
       var mp2=itM.platforms[mi];
       if(mp2.y<=G.py+0.35||mp2.y>G.py+4.3)continue;
-      if(G.px<mp2.minX-1.3||G.px>mp2.maxX+1.3||
-         G.pz<mp2.minZ-1.3||G.pz>mp2.maxZ+1.3)continue;
+      if(G.px<mp2.minX-1.65||G.px>mp2.maxX+1.65||
+         G.pz<mp2.minZ-1.65||G.pz>mp2.maxZ+1.65)continue;
       var mdx=G.px-clamp(G.px,mp2.minX,mp2.maxX);
       var mdz=G.pz-clamp(G.pz,mp2.minZ,mp2.maxZ);
       var md2=mdx*mdx+mdz*mdz+(mp2.y-G.py)*0.12;
@@ -11649,7 +11672,7 @@ function updatePlayer(dt){
     }
     if(bestM){
       mantling=true;G.climbing=true;G.grounded=false;G.vy=0;
-      G.py=Math.min(bestM.y,G.py+3.4*dt);
+      G.py=Math.min(bestM.y,G.py+3.9*dt);
       var tcx=clamp(G.px,bestM.minX+0.35,bestM.maxX-0.35);
       var tcz=clamp(G.pz,bestM.minZ+0.35,bestM.maxZ-0.35);
       /* only pull in over the top once near its height: below that
@@ -11669,16 +11692,16 @@ function updatePlayer(dt){
   if(!inside&&r>WORLD_R){nx*=WORLD_R/r;nz*=WORLD_R/r;}
   var newGround=inside?interiorGround(nx,nz,G.py):groundAt(nx,nz,G.py);
   var rise=newGround-G.py;
-  var steepAhead=slopeAt(nx,nz)>1.18&&newGround<=terrainHere+0.01;
-  if(G.grounded&&moving&&rise>1.25&&!G.climbing&&!mantling){
+  var steepAhead=slopeAt(nx,nz)>1.38&&newGround<=terrainHere+0.01;
+  if(G.grounded&&moving&&rise>1.48&&!G.climbing&&!mantling){
     if(wantClimb&&rise<7){
       G.climbing=true;
     }else{
       /* blocked by cliff: slide along */
       var tryX=inside?interiorGround(nx,G.pz,G.py):groundAt(nx,G.pz,G.py);
       var tryZ=inside?interiorGround(G.px,nz,G.py):groundAt(G.px,nz,G.py);
-      if(tryX-G.py<=1.25){nz=G.pz;}
-      else if(tryZ-G.py<=1.25){nx=G.px;}
+      if(tryX-G.py<=1.48){nz=G.pz;}
+      else if(tryZ-G.py<=1.48){nx=G.px;}
       else{nx=G.px;nz=G.pz;}
       newGround=inside?interiorGround(nx,nz,G.py):groundAt(nx,nz,G.py);
     }
@@ -11709,7 +11732,7 @@ function updatePlayer(dt){
         var sideX=Math.cos(cw.ang),sideZ=-Math.sin(cw.ang);
         cw.ang+=(mx*sideX+mz*sideZ)*dt*0.85;
       }
-      G.py+=3.1*dt;
+      G.py+=3.45*dt;
       G.px=cw.x+Math.sin(cw.ang)*(cw.r+0.36);
       G.pz=cw.z+Math.cos(cw.ang)*(cw.r+0.36);
       G.heading=Math.atan2(-Math.sin(cw.ang),-Math.cos(cw.ang));
@@ -11735,7 +11758,7 @@ function updatePlayer(dt){
       var upDot=cdx*cgx/cgl+cdz*cgz/cgl;
       if(upDot<0.25){cdx+=cgx/cgl*(0.25-upDot);cdz+=cgz/cgl*(0.25-upDot);
         var cdl=Math.sqrt(cdx*cdx+cdz*cdz)||1;cdx/=cdl;cdz/=cdl;}
-      G.px+=cdx*3.1*dt;G.pz+=cdz*3.1*dt;
+      G.px+=cdx*3.45*dt;G.pz+=cdz*3.45*dt;
       G.heading=Math.atan2(cdx,cdz);
       var cg=heightAt(G.px,G.pz);
       if(cg>G.py)G.py+=Math.min(cg-G.py,7.5*dt); else G.py=cg;
@@ -11776,7 +11799,7 @@ function updatePlayer(dt){
       }
     }else{
       var wasGrounded=G.grounded,fallSpeed=G.vy;
-      if(wasGrounded&&moving&&gY>G.py&&gY-G.py<=1.3){
+      if(wasGrounded&&moving&&gY>G.py&&gY-G.py<=1.52){
         /* small step / ledge / stone: climb it automatically, smoothly */
         G.py+=(gY-G.py)*Math.min(1,dt*16);
         if(gY-G.py<0.03)G.py=gY;
@@ -11827,7 +11850,7 @@ function updatePlayer(dt){
   }
   else if(!G.climbWall){
     var proxy={x:G.px,z:G.pz,y:G.py};
-    collideObstacles(proxy,0.30);
+    collideObstacles(proxy,0.26);
     /* kill velocity into the obstacle so you slide along trunks/walls */
     if(proxy.x!==G.px||proxy.z!==G.pz){
       var pushX=proxy.x-G.px,pushZ=proxy.z-G.pz;
@@ -12932,7 +12955,7 @@ function updateCamera(dt){
   }
   if(G.inside<0){
     _camProxy.x=tx;_camProxy.z=tz;_camProxy.y=ty;
-    collideObstacles(_camProxy,1.15);
+    collideObstacles(_camProxy,0.72);
     tx=_camProxy.x;tz=_camProxy.z;
   }
   var k=G.started?Math.min(1,dt*7.5):Math.min(1,dt*2);
@@ -12941,7 +12964,7 @@ function updateCamera(dt){
   camPos.z+=(tz-camPos.z)*k;
   if(G.inside<0){
     _camProxy.x=camPos.x;_camProxy.z=camPos.z;_camProxy.y=camPos.y;
-    collideObstacles(_camProxy,0.55);
+    collideObstacles(_camProxy,0.42);
     camPos.x=_camProxy.x;camPos.z=_camProxy.z;
     var camGround=groundAt(camPos.x,camPos.z,camPos.y)+0.75;
     if(camPos.y<camGround)camPos.y=camGround;
@@ -13357,9 +13380,9 @@ function applyQuality(tier,announce){
   });
   if(typeof NEAR_GRASS!=="undefined"){
     NEAR_GRASS.mesh.count=Math.floor(NEAR_GRASS.full*
-      [1,0.85,0.68,0.48,0.32][QUALITY.tier]);
+      [0.92,0.78,0.6,0.42,0.28][QUALITY.tier]);
     if(NEAR_GRASS.fmesh)NEAR_GRASS.fmesh.count=Math.floor(NEAR_GRASS.ffull*
-      [1,0.85,0.68,0.48,0.32][QUALITY.tier]);
+      [0.92,0.78,0.6,0.42,0.28][QUALITY.tier]);
     NEAR_GRASS.ox=1e9; /* rebuild so newly-shown tufts are placed right */
   }
   var sr=SHADOW_RANGES[QUALITY.tier];
@@ -13528,10 +13551,22 @@ function frame(ts){
     if(G.started||frameNo<=2||frameNo%2===1)
       renderer.render(scene,camera);
   }catch(err){
-    var b=document.getElementById("errBox");
-    b.style.display="block";
-    b.textContent="Ops, qualcosa si è rotto: "+err.message;
-    throw err;
+    /* recover silently: no banner, no crash. Reset the hero to safe
+       ground if the hiccup left him in a broken state, then keep
+       playing on the next frame (already scheduled above). */
+    window.__auriaErrors=(window.__auriaErrors||0)+1;
+    try{
+      if(!isFinite(G.px)||!isFinite(G.py)||!isFinite(G.pz)){
+        if(G.inside>=0&&INTERIORS[G.inside]){
+          G.px=INTERIORS[G.inside].cx;G.pz=INTERIORS[G.inside].cz+11;G.py=0.4;
+        }else if(typeof ISLAND_START!=="undefined"&&!ISLAND_START.leftIsland){
+          G.px=ISLAND_START.x;G.pz=ISLAND_START.z;G.py=ISLAND_START.y;
+        }else{G.px=0;G.pz=64;G.py=heightAt(0,64);}
+      }
+      G.velX=0;G.velZ=0;G.vy=0;G.climbing=false;G.climbWall=null;
+      if(typeof resetAllInput==="function")resetAllInput();
+      acc=0;
+    }catch(e2){}
   }
 }
 
@@ -17307,7 +17342,7 @@ function wakeOnIsland(){
 var CUSTOM_SHRINES=[
  {idx:4,island:true,name:"Sacrario del Vento",x:-132,z:102,y:48,rot:2.2,kind:"orbs",
   theme:{main:0x3ec95e,glow:0x8ee063,banner:0x1e7d46,carpet:0x1e5c3a,
-   puzzle:"Le tre sfere del vento",hint:"Sali i gradini dorati uno alla volta, senza saltare: in cima a ogni pilastro c'è una sfera verde!"},
+   puzzle:"Le tre sfere del vento",hint:"Pilastri bassi e tre gradini larghi dorati: sali camminando, senza saltare, e tocca le sfere verdi!"},
   rewardText:"+30 gemme ◆"},
  {idx:5,island:true,name:"Sacrario della Forza",x:-94,z:100,y:48,rot:-2.4,kind:"guardians",guardians:2,guardianHp:3,
   theme:{main:0xe84a3c,glow:0xff8a6e,banner:0x8c2e2e,carpet:0x6e2a2a,
@@ -17421,30 +17456,30 @@ function buildCustomPuzzle(it,def){
   if(def.kind==="orbs"){
     /* child-easy heights: low pillars, two wide intermediate steps
        each (walk up, no jump needed), orb just above the top */
-    [[-7,6,1.35],[7,0,1.7],[-6,-6,2.05]].forEach(function(p){
+    [[-7,6,1.02],[7,0,1.26],[-6,-6,1.5]].forEach(function(p){
       var dir=p[0]<0?1:-1;
-      cyl(1.3,1.55,p[2],0x8d94a8,p[0],p[2]/2,p[1],g,12);
-      plat(p[0],p[1],1.55,1.55,p[2]);
-      [0.38,0.7].forEach(function(frac,si){
-        var sh=Math.max(0.42,p[2]*frac),sx=p[0]+dir*(4.35-si*2.15);
-        plat(sx,p[1],1.12,1.12,sh);
-        box(2.15,sh,2.15,si?0xa39a86:0xb3a88f,sx,sh/2,p[1],g);
-        var strim=new THREE.Mesh(new THREE.BoxGeometry(2.28,0.13,2.28),
+      cyl(1.45,1.7,p[2],0x8d94a8,p[0],p[2]/2,p[1],g,14);
+      plat(p[0],p[1],1.72,1.72,p[2]);
+      [0.3,0.55,0.8].forEach(function(frac,si){
+        var sh=Math.max(0.3,p[2]*frac),sx=p[0]+dir*(5.6-si*1.85);
+        plat(sx,p[1],1.38,1.38,sh);
+        box(2.68,sh,2.68,si%2?0xa39a86:0xb3a88f,sx,sh/2,p[1],g);
+        var strim=new THREE.Mesh(new THREE.BoxGeometry(2.82,0.13,2.82),
           new THREE.MeshLambertMaterial({color:0xffd94d,emissive:0xc9962e,emissiveIntensity:0.85}));
         strim.position.set(sx,sh+0.02,p[1]);g.add(strim);
       });
       /* golden trim on both tops + a light column up to the orb:
          you can see exactly where to step and where to climb */
       var trimM=new THREE.MeshLambertMaterial({color:0xffd94d,emissive:0xc9962e,emissiveIntensity:0.9});
-      var trim=new THREE.Mesh(new THREE.TorusGeometry(1.28,0.09,8,26),trimM);
+      var trim=new THREE.Mesh(new THREE.TorusGeometry(1.45,0.09,8,26),trimM);
       trim.rotation.x=Math.PI/2;trim.position.set(p[0],p[2]+0.03,p[1]);g.add(trim);
-      var trim2=new THREE.Mesh(new THREE.BoxGeometry(3.24,0.14,3.24),trimM);
+      var trim2=new THREE.Mesh(new THREE.BoxGeometry(3.58,0.14,3.58),trimM);
       trim2.position.set(p[0],p[2]-0.05,p[1]);g.add(trim2);
       var col=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.85,3.4,12,1,true),
         new THREE.MeshBasicMaterial({color:def.theme.glow,transparent:true,opacity:0.22,
           side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
       col.position.set(p[0],p[2]+1.15,p[1]);g.add(col);
-      orb(p[0],p[2]+1.12,p[1],def.theme.glow);
+      orb(p[0],p[2]+0.92,p[1],def.theme.glow);
     });
   }else if(def.kind==="braziers"){
     [[-7.5,6],[7.5,1],[-7.5,-5]].forEach(function(p){
@@ -17495,7 +17530,7 @@ function buildCustomPuzzle(it,def){
       col.position.set(p[0],4.6,p[1]);g.add(col);
       it.custom.vents.push({x:cx+p[0],z:cz+p[1]});
     });
-    orb(0,6.4,7,def.theme.glow);orb(-6.5,6.8,-2,def.theme.glow);orb(6.5,6.8,-6,def.theme.glow);
+    orb(0,5.4,7,def.theme.glow);orb(-6.5,5.8,-2,def.theme.glow);orb(6.5,5.8,-6,def.theme.glow);
   }else if(def.kind==="guardians"){
     it.custom.need=def.guardians;
     for(var gi2=0;gi2<def.guardians;gi2++){
@@ -17964,7 +17999,7 @@ function updateIsland(dt){
       it2.custom.items.forEach(function(item){
         if(item.done)return;
         var dx=G.px-item.x,dz=G.pz-item.z,d2=dx*dx+dz*dz;
-        if(item.kind==="orb"&&d2<4.4&&Math.abs((G.py+1.4)-item.y)<2.3){
+        if(item.kind==="orb"&&d2<5.6&&G.py>=item.y-1.35&&G.py<item.y+1.1){ /* reach the orb from the steps/top, not from the floor */
           item.done=true;item.mesh.visible=false;
           burst(item.x,item.y,item.z,def2.theme.glow,34,3.8,0.9,2.5,2.8);
           customPuzzleProgress(it2,def2);
@@ -17981,7 +18016,7 @@ function updateIsland(dt){
       /* wind vents lift the hero */
       it2.custom.vents.forEach(function(v){
         if(dist2(G.px,G.pz,v.x,v.z)<4.6&&G.py<8.2){
-          G.vy=Math.min(G.vy+34*dt,7.2);G.grounded=false;
+          G.vy=Math.min(G.vy+40*dt,8.2);G.grounded=false;
           if(Math.random()<dt*10)
             burst(G.px+rr(-1.2,1.2),G.py+0.3,G.pz+rr(-1.2,1.2),0x9fdcff,2,0.6,0.7,-2,1.6);
         }
@@ -18165,7 +18200,7 @@ function updateFox(dt){
     }
   }
   /* follow target: beside and slightly behind the hero */
-  var back=2.7,side=1.5;
+  var back=0.55,side=-2.15;
   var tx=G.px-Math.sin(G.heading)*back+Math.cos(G.heading)*side;
   var tz=G.pz-Math.cos(G.heading)*back-Math.sin(G.heading)*side;
   var dx=tx-fox.x,dz=tz-fox.z,d=Math.sqrt(dx*dx+dz*dz);
@@ -21665,6 +21700,39 @@ updateGraphics=function(dt){
   }
 };
 legendAnim.grafica=[{group:vettaFlag.group}];
+/* golden pollen / firefly sparkles drifting around the hero in the
+   meadows: one cheap Points cloud that follows him, denser at dusk */
+var POLLEN=(function(){
+  var N=260,arr=new Float32Array(N*3),seeds=[];
+  for(var i=0;i<N;i++){
+    seeds.push({a:rnd()*6.28,r:2+Math.sqrt(rnd())*17,h:rr(0.4,3.6),
+      sp:rr(0.12,0.4),ph:rnd()*6.28});
+  }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.BufferAttribute(arr,3));
+  var pts=new THREE.Points(geo,new THREE.PointsMaterial({map:DOT_TEX,
+    alphaTest:0.01,color:0xffe9a3,size:0.3,transparent:true,opacity:0.0,
+    depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true}));
+  pts.frustumCulled=false;scene.add(pts);
+  return {pts:pts,seeds:seeds,arr:arr};
+})();
+var _updateGraphicsPollen=updateGraphics;
+updateGraphics=function(dt){
+  _updateGraphicsPollen(dt);
+  var show=G.inside<0&&QUALITY.tier<4;
+  POLLEN.pts.visible=show;
+  if(!show)return;
+  var t=G.time,arr=POLLEN.arr;
+  for(var i=0;i<POLLEN.seeds.length;i++){
+    var sd=POLLEN.seeds[i],a=sd.a+t*sd.sp;
+    arr[i*3]=G.px+Math.cos(a)*sd.r+Math.sin(t*0.9+sd.ph)*0.7;
+    arr[i*3+1]=G.py+sd.h+Math.sin(t*1.4+sd.ph)*0.45;
+    arr[i*3+2]=G.pz+Math.sin(a)*sd.r+Math.cos(t*0.8+sd.ph)*0.7;
+  }
+  POLLEN.pts.geometry.attributes.position.needsUpdate=true;
+  POLLEN.pts.material.opacity=
+    (0.34+skyUni.night.value*0.5)*(QUALITY.tier<2?1:0.65);
+};
 
 
 /* ================================================================
@@ -22224,6 +22292,12 @@ window.__game={G:G,renderer:renderer,scene:scene,camera:camera,QUALITY:QUALITY,
 var __btnStart=document.getElementById("btnStart");
 __btnStart.disabled=false;
 __btnStart.textContent="▶ GIOCA";
+window.__auriaBootReady=true;
+var __errBox=document.getElementById("errBox");
+if(__errBox)__errBox.style.display="none";
+document.getElementById("mTotal").textContent=QUESTS.length;
+document.getElementById("mDone").textContent=
+  QUESTS.filter(function(q){return q.done;}).length;
 requestAnimationFrame(frame);
 }
 requestAnimationFrame(function(){requestAnimationFrame(__bootGame);});
