@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>Regno di Auria — Veloce sul Tablet, Paravela Garantita, Più Bello</title>
+<title>Regno di Auria — Più Veloce, Paravela Garantita, Più Bello</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#f7c873; }
@@ -204,9 +204,9 @@
   /* overlays */
   .overlay { position:fixed; inset:0; z-index:30; display:flex; align-items:center; justify-content:center; padding:16px;
     background:linear-gradient(180deg,rgba(8,30,48,.18),rgba(8,30,48,.55)); }
-  .card { width:min(540px,94vw); max-height:92dvh; overflow:auto; text-align:center;
+  .card { width:min(510px,94vw); max-height:92dvh; overflow:auto; text-align:center;
     touch-action:pan-y; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
-    background:linear-gradient(175deg,rgba(20,48,40,.88),rgba(54,40,16,.88));backdrop-filter:blur(3px); border:3.5px solid rgba(255,214,110,.95);
+    background:linear-gradient(175deg,rgba(20,48,40,.92),rgba(54,40,16,.92)); border:3.5px solid rgba(255,214,110,.95);
     border-radius:24px; padding:22px 22px 18px; box-shadow:0 18px 50px rgba(0,0,0,.55); }
   .card h1 { margin:0; font-size:clamp(30px,7.5vw,46px); font-weight:900; letter-spacing:1px; color:#ffeec2; text-shadow:0 3px 0 #7a4d12,0 6px 18px rgba(0,0,0,.6); }
   .card h2 { margin:2px 0 10px; font-size:clamp(14px,3.6vw,18px); font-weight:800; color:#a8e6ff; letter-spacing:2.5px; }
@@ -227,15 +227,17 @@
     display:none; background:linear-gradient(180deg,#2e7d46,#1e5c3a); color:#fff7dd; border:2.5px solid #ffd94d; border-radius:999px;
     padding:12px 22px; font-size:16px; font-weight:900; text-align:center; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.45); }
   #vignette { position:fixed; inset:0; z-index:5; pointer-events:none;
-    background:radial-gradient(ellipse at center,transparent 68%,rgba(10,16,26,.22) 100%); }
-  #grade { position:fixed; inset:0; z-index:4; pointer-events:none;
-    background:linear-gradient(180deg,rgba(255,214,130,.10),transparent 34%,transparent 72%,rgba(24,64,34,.12)),
-               radial-gradient(ellipse at 50% 42%,transparent 58%,rgba(16,34,44,.16) 100%); }
+    background:radial-gradient(ellipse at center,transparent 78%,rgba(10,16,26,.16) 100%); }
+  /* no full-screen colour-grade layer: on a tablet it forced the
+       compositor to repaint the whole screen over the WebGL canvas
+       every frame. The warm grade now lives in the lights/exposure. */
+  #grade { display:none; }
   #sunGlow { display:none; }
   #fpsHud { left:12px; bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     display:none; background:rgba(12,28,38,.68); border:1.5px solid rgba(140,230,140,.7); color:#c8f7c0;
     font-weight:900; font-size:13px; padding:4px 11px; border-radius:999px; text-shadow:0 1px 2px #0009; }
   .bigbtn:disabled { filter:grayscale(.45) brightness(.85); cursor:wait; }
+  body.playing #betaBadge { display:none; }
   #betaBadge { left:50%; bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translateX(-50%); background:linear-gradient(180deg,#ffe27a,#f2a81e); color:#5a3400;
     border:2px solid #fff6d8; border-radius:999px; font-weight:900; font-size:12.5px; letter-spacing:1.2px;
@@ -343,7 +345,7 @@
   <div id="counters">
     <span class="counter"><span class="gem">◆</span> <span id="cGems">0</span></span>
     <span class="counter"><span class="seed">✿</span> <span id="cSeeds">0</span>/8</span>
-    <span class="counter"><span class="shr">▲</span> <span id="cShrines">0</span>/3</span>
+    <span class="counter"><span class="shr" id="cShrineIco">⛩</span> <span id="cShrines">0</span>/3</span>
     <span class="counter">🍃 <span id="cSpirits">0</span>/12</span>
   </div>
   <div id="quickbar">
@@ -370,7 +372,7 @@
 <div class="hud" id="speech"></div>
 <button class="hud" id="prompt" type="button"></button>
 <div class="hud" id="hurt"></div>
-<div class="hud" id="betaBadge">★ VELOCE ⚡ · PARAVELA GARANTITA 🪂 · ERBA VERA 🌿 · MONTAGNE VERE 🏔 ★</div>
+<div class="hud" id="betaBadge">⚡ PIÙ VELOCE · 🪂 PARAVELA GARANTITA · 🌈 PIÙ BELLO</div>
 <div class="hud" id="fpsHud">⚡ -- FPS</div>
 <div id="fadeVeil"></div>
 
@@ -397,9 +399,9 @@
   <div class="card">
    <div id="startScroll">
     <h1>REGNO DI AURIA</h1>
-    <div class="newBanner">★ VELOCE SUL TABLET ⚡ PARAVELA GARANTITA 🪂 PIÙ BELLO: ARCOBALENO E LUCE DORATA 🌈 ✨</div>
+    <div class="newBanner">⚡ PIÙ VELOCE SUL TABLET · 🪂 PARAVELA GARANTITA · 🌈 PIÙ BELLO</div>
     <h2>AVVENTURA 3D OPEN WORLD</h2>
-    <div class="newChips"><span>⚡ Veloce e nitido su telefono e tablet: si regola da solo</span><span>🪂 3 Sfere = paravela subito, garantita, in qualsiasi ordine</span><span>🧙 Il Saggio ti aspetta all'altare dell'isola</span><span>🌈 Arcobaleno sull'isola e casetta più colorata</span><span>🏠 Ti svegli in una casa sull'isola</span><span>⚔🛡 Spade e scudi cadono dai mostri</span><span>🌿 Erba vera densa che ondeggia e si piega ai passi</span><span>🌸 Fiori veri con steli nei prati</span><span>🏔 Montagne vere: creste, rocce a strati e neve scintillante</span><span>🛑 L’eroe sta fermo se non tocchi niente</span><span>🥾 Cammini libero: niente blocchi da sassi piccoli o gradini, li sali da solo</span><span>🥾 Sentiero della Vetta a tornanti</span><span>☀ Cielo, nuvole, uccelli e luce dorata</span><span>💧 Lago con riflessi e scintillii</span><span>⛩ Sacrari luminosi con cartello d’aiuto</span><span>🧱 Fisica vera: piattaforme e pilastri solidi, ci sali sopra e ci stai sopra</span><span>🌬 Sacrario del Vento abbassato: tre gradini larghi e sfere basse, si sale camminando</span><span>🧗 Tieni premuto SCALA: ti arrampichi davvero su pareti, torri, case e montagne</span><span>🦄 Lumi, l'unicorno arcobaleno</span><span>🐢 Ondina, la tartaruga gigante</span><span>🐉 Lumen, il drago di cristallo</span><span>🦊 Fiammetta, la volpe luminosa</span><span>🪂 Paravela da conquistare</span><span>📜 Più di 110 missioni</span><span>⚡ Nitida e fluida sul telefono</span><span>🖱 PC: clic attacca · tasto destro tieni premuto = scala · rotella zoom</span><span>🧱 Colossi, casse, recinti e grandi rocce sono solidi veri</span></div>
+    <div class="newChips"><span>⚡ Veloce su tablet e telefono: si regola da solo</span><span>🪂 3 Prove = paravela subito, garantita</span><span>🏠 Ti svegli nella casetta sull'isola</span><span>⚔🛡 Spade e scudi cadono dai mostri</span><span>🌿 Erba vera e fiori che ondeggiano</span><span>🏔 Montagne vere con neve scintillante</span><span>⛩ Sacrari facili, piattaforme solide</span><span>🧗 Tieni premuto SCALA per arrampicarti</span><span>🦊 Fiammetta, 🐉 Lumen, 🐢 Ondina, 🦄 Lumi</span><span>📜 Storia, Colossi, Calbarico e 110+ missioni</span></div>
     <p>Ti svegli <b>nel letto di una casetta 🏠 sull'Isola del Risveglio 🏝</b>, alta sopra le nuvole, <b>disarmato</b>: esci dalla porta, esplora l'isola, supera le <b>tre Prove</b> e conquista la <b>paravela 🪂</b>. <b>Spade, scudi e altre armi ⚔🛡 cadono dai mostri sconfitti</b>: raccoglili da terra! Grafica <b>✨ nitida e fluida</b> che si regola da sola sul tuo telefono e <b>🔊 voce narrante</b> in italiano che racconta la storia.</p>
     <p class="mission">✦ Storia principale: Capitolo 1 — Il risveglio nella casetta ✦<br>
     <span style="font-weight:700;font-size:13.5px">Supera le 3 Prove dell'Isola, prendi la paravela e vola nel regno: Saggio, 6 Torri, 3 Sacrari, Colossi… poi la Cripta per il Capitolo 6 e la Festa della Luce! Nel diario 📜 più di 110 missioni, col Capitolo 7: Fiammetta 🦊 e il Boomerang 🪃, e il Capitolo 8: cavalca Lumen 🐉 il drago di cristallo e vola sulle Isole del Cielo! Poi il Capitolo 9: nel Cerchio di Pietre 🎵 ascolta la melodia antica, ripetila con le 7 Pietre Musicali e conquista l'Ocarina di Auria 🪈! E il Capitolo 10: al Molo delle Perle cavalca Ondina 🐢, la tartaruga gigante, raccogli le 6 Perle del Lago 🦪 e attraversa i Cerchi di Bolle 🫧! Infine il Capitolo 11: al Prato Arcobaleno (sud-ovest, tra fattoria e funghi) cavalca Lumi 🦄, l'unicorno arcobaleno: salta, batti le ali per il doppio salto, raccogli i 7 Fiori Arcobaleno 🌈🌸 e attraversa i 6 Anelli in cielo! E ora la grafica è bellissima al 1000%: erba vera 🌿 densa con punte dorate che ondeggia col vento e si piega ai tuoi passi, fiori veri 🌸 con gli steli, montagne vere 🏔 con creste affilate, rocce a strati, ghiaioni e neve scintillante, uccelli nel cielo dorato e il Sentiero della Vetta a tornanti fino alla bandiera sulla cima! L'eroe sta fermo se non tocchi niente, cammina libero nei prati e nei sentieri senza restare bloccato da sassi piccoli, cespugli o gradini bassi (li sale da solo, senza saltare), e i sacrari sotterranei sono luminosi con un cartello d’aiuto all’ingresso. Ora la fisica è vera: nei sacrari sali sopra blocchi, gradini e piattaforme senza attraversarli (nel Sacrario del Vento sali sui pilastri dorati fino alle sfere!), e tenendo premuto 🧗 SCALA ti arrampichi davvero su pareti, torri e montagne.</span></p>
@@ -5533,18 +5535,24 @@ function groundAt(x,z,refY){
    costing ~30-40% less fill. Point lights are the other big cost:
    every active one is paid by every fragment on screen, so only the
    nearest few stay on. */
-var PIXEL_RATIOS=[1.9,1.72,1.52,1.34,1.16],SHADOW_EVERY=[6,8,10,14,20];
-var SHADOW_SIZES=[896,768,640,512,384];
-var SHADOW_RANGES=[38,34,30,26,22];
-var THIN_FACTORS=[0.72,0.55,0.4,0.27,0.16];       /* grass/flowers/bushes density */
+/* Fluid first on tablet/phone, sharp where the device allows it.
+   The old tiers rendered up to ~1.85M pixels and kept trees, houses
+   and animals visible across almost the whole world: a weak tablet
+   paid for all of it every frame. Now the pixel budget and the view
+   ranges step down together, and gentle aerial fog hides the edge. */
+var PIXEL_RATIOS=[1.9,1.62,1.4,1.22,1.06],SHADOW_EVERY=[5,7,9,13,18];
+var PIXEL_BUDGETS=[1950000,1580000,1240000,940000,700000];
+var SHADOW_SIZES=[1024,896,704,576,448];
+var SHADOW_RANGES=[36,32,27,22,18];
+var THIN_FACTORS=[0.62,0.46,0.32,0.2,0.12];       /* grass/flowers/bushes density */
 var LIGHT_BUDGETS=[2,2,1,1,1];                 /* active point lights (of 13) */
-var DETAIL_DISTS=[88,76,62,47,34];           /* grass/flower chunk view range */
-var TREE_DISTS=[260,230,198,162,122];           /* tree/rock chunk view range */
-var FOG_BASE=[0.00058,0.00068,0.00082,0.00102,0.00132]; /* clear vistas, gentle depth */
-var CLOUD_COUNTS=[16,12,9,6,4];
-var STATIC_DISTS=[128,112,96,78,58]; /* houses/props view range */
-var ENTITY_DISTS=[122,106,90,74,56]; /* animals/pickups view range */
-var MERGED_DISTS=[230,208,184,156,122]; /* merged static chunk range */
+var DETAIL_DISTS=[72,60,47,36,27];           /* grass/flower chunk view range */
+var TREE_DISTS=[195,168,142,114,88];           /* tree/rock chunk view range */
+var FOG_BASE=[0.00105,0.00125,0.00155,0.00195,0.00245]; /* aerial perspective */
+var CLOUD_COUNTS=[13,10,7,5,3];
+var STATIC_DISTS=[108,92,75,59,45]; /* houses/props view range */
+var ENTITY_DISTS=[102,86,69,53,41]; /* animals/pickups view range */
+var MERGED_DISTS=[205,178,152,124,97]; /* merged static chunk range */
 var QUALITY={tier:0,mode:"auto", /* nitida automatica: adapts only if needed */
              acc:0,frames:0,good:0,fps:60,cooldown:0,age:0,showFps:false};
 /* Software rendering (no GPU) gets the lightest tier so the game still runs;
@@ -5575,7 +5583,7 @@ QUALITY.startTier=QUALITY.tier;
 function effectivePixelRatio(){
   if(SOFTWARE_GL)return 1.0; /* still sharp, never blurry */
   var cssPx=Math.max(1,window.innerWidth*window.innerHeight);
-  var budgetCap=Math.sqrt(1850000/cssPx);
+  var budgetCap=Math.sqrt(PIXEL_BUDGETS[QUALITY.tier]/cssPx);
   /* PC monitors often report DPR 1: allow a little supersampling
      (up to 1.25x, inside the same pixel budget) so edges stay
      nitide on desktop, while phones keep their tier ratio. */
@@ -5603,8 +5611,8 @@ document.getElementById("game").appendChild(renderer.domElement);
 
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0x86d2f5);
-scene.fog=new THREE.FogExp2(0xcfeaf2,0.00058);
-var camera=new THREE.PerspectiveCamera(62,window.innerWidth/window.innerHeight,0.1,720);
+scene.fog=new THREE.FogExp2(0xcfeaf2,FOG_BASE[QUALITY.tier]);
+var camera=new THREE.PerspectiveCamera(62,window.innerWidth/window.innerHeight,0.1,650);
 
 var hemi=new THREE.HemisphereLight(0xcfeaff,0x7ec95a,1.22); scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xffd9a0,3.6);
@@ -5645,9 +5653,9 @@ var sky=new THREE.Mesh(new THREE.SphereGeometry(480,28,16),new THREE.ShaderMater
   " c+=vec3(1.0,0.58,0.28)*pow(s,3.0)*0.20*(1.0-night);",
   " c+=vec3(1.0,0.72,0.40)*(1.0-smoothstep(0.0,0.26,abs(h-0.015)))*0.20*(1.0-night);",
   " vec2 cuv=dir.xz/(abs(dir.y)+0.30)*1.15;",
-  " float cn=vnoise(cuv)*0.55+vnoise(cuv*2.3+7.0)*0.30+vnoise(cuv*5.1+13.0)*0.15;",
+  " float cn=vnoise(cuv)*0.62+vnoise(cuv*2.3+7.0)*0.38;",
   " float cloudM=smoothstep(0.60,0.86,cn)*smoothstep(0.012,0.17,h);",
-  " float shade=vnoise(cuv*2.3+19.0);",
+  " float shade=cn;",
   " vec3 cloudC=mix(vec3(0.86,0.90,0.98),vec3(1.08,1.02,0.96),clamp(0.35+shade*0.75,0.0,1.0));",
   " cloudC+=vec3(1.0,0.66,0.34)*pow(s,6.0)*0.38;",
   " cloudC=mix(cloudC,vec3(0.16,0.20,0.32),night*0.85);",
@@ -5678,7 +5686,7 @@ var sunGlowSprite=(function(){
   g.fillStyle=grad;g.fillRect(0,0,128,128);
   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),
     transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
-  sp.scale.set(190,190,1);scene.add(sp);return sp;
+  sp.scale.set(148,148,1);scene.add(sp);return sp;
 })();
 
 /* ============ materials helpers ============ */
@@ -6004,13 +6012,13 @@ function grassCrossGeo(w,h){
 
 /* ============ terrain ============ */
 (function buildTerrain(){
-  var SIZE=470,SEG=248; /* matches the 2-unit height grid: same ridges, ~40% fewer triangles */
+  var SIZE=470,SEG=208; /* matches the 2-unit height grid: same ridges, ~40% fewer triangles */
   var geo=new THREE.PlaneGeometry(SIZE,SIZE,SEG,SEG);
   geo.rotateX(-Math.PI/2);
   var pos=geo.attributes.position;
   var colors=new Float32Array(pos.count*3);
-  var cGrassA=new THREE.Color(0x2f8c2e),cGrassB=new THREE.Color(0x74d44a),
-      cMeadow=new THREE.Color(0xaee86a),cDry=new THREE.Color(0xf2d878),
+  var cGrassA=new THREE.Color(0x2b7a34),cGrassB=new THREE.Color(0x63bd4b),
+      cMeadow=new THREE.Color(0xb4e26d),cDry=new THREE.Color(0xf0d47c),
       cSand=new THREE.Color(0xfbe7ae),cRock=new THREE.Color(0x7d6c56),
       cRockD=new THREE.Color(0x4c4136),cSnow=new THREE.Color(0xffffff),
       cSnowShade=new THREE.Color(0xbcd4f0),cDirt=new THREE.Color(0xcba868),
@@ -6076,13 +6084,15 @@ function grassCrossGeo(w,h){
       " diffuseColor.rgb*=0.90+broad*0.22;\n"+
       /* real rock texture on steep faces, triplanar so cliffs do not stretch */
       " vec3 bw=pow(abs(tn),vec3(3.0));bw/=max(bw.x+bw.y+bw.z,0.001);\n"+
-      " vec3 rockC=texture2D(uRockTex,vTerrPos.zy*0.085).rgb*bw.x\n"+
-      "          +texture2D(uRockTex,vTerrPos.xz*0.085).rgb*bw.y\n"+
-      "          +texture2D(uRockTex,vTerrPos.xy*0.085).rgb*bw.z;\n"+
-      " float strata=0.74+0.44*sin(vTerrPos.y*2.1+terrHash(floor(vTerrPos.xz*0.5))*2.4);\n"+
-      " vec3 rockCol=rockC*vec3(0.62,0.56,0.48)*strata*1.55;\n"+
       " float rockAmt=smoothstep(0.22,0.52,steep)*smoothstep(2.0,7.0,vTerrPos.y);\n"+
-      " diffuseColor.rgb=mix(diffuseColor.rgb,rockCol,rockAmt*0.82);\n"+
+      " if(rockAmt>0.015){\n"+
+      "  vec3 rockC=texture2D(uRockTex,vTerrPos.zy*0.085).rgb*bw.x\n"+
+      "           +texture2D(uRockTex,vTerrPos.xz*0.085).rgb*bw.y\n"+
+      "           +texture2D(uRockTex,vTerrPos.xy*0.085).rgb*bw.z;\n"+
+      "  float strata=0.74+0.44*sin(vTerrPos.y*2.1+terrHash(floor(vTerrPos.xz*0.5))*2.4);\n"+
+      "  vec3 rockCol=rockC*vec3(0.62,0.56,0.48)*strata*1.55;\n"+
+      "  diffuseColor.rgb=mix(diffuseColor.rgb,rockCol,rockAmt*0.82);\n"+
+      " }\n"+
       /* snow sparkle high up */
       " float snowAmt=smoothstep(25.0,31.0,vTerrPos.y)*(1.0-smoothstep(0.45,0.8,steep));\n"+
       " float spark=step(0.945,terrHash(floor(vTerrPos.xz*7.0)));\n"+
@@ -6100,7 +6110,7 @@ function grassCrossGeo(w,h){
 var waterUni={uTime:{value:0},uSunDir:skyUni.sunDir,uNight:skyUni.night,
   uDeep:{value:new THREE.Color(0x0a6ea8)},uShallow:{value:new THREE.Color(0x2fc4e8)},
   uSky:{value:new THREE.Color(0x63bde8)},uFogColor:{value:new THREE.Color(0xd6eef0)},
-  uFogDensity:{value:0.00058}};
+  uFogDensity:{value:0.00125}};
 var water=new THREE.Mesh(new THREE.CircleGeometry(240,48),
   new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:waterUni,
   vertexShader:[
@@ -6282,7 +6292,7 @@ function scatterOK(x,z,minH,maxSlope){
     h=heightAt(x,z);if(h>1.25&&slopeAt(x,z)<0.7&&pathDist(x,z)>2.2)grassPos.push([x,z]);}
   var grassBladeTex=GRASS_BLADE_TEX;
   var grassMat=new THREE.MeshLambertMaterial({color:0xffffff,map:grassBladeTex,alphaTest:0.30,
-    vertexColors:true,emissive:0x2c4a16,emissiveIntensity:0.36,side:THREE.DoubleSide});
+    vertexColors:true,emissive:0x24401a,emissiveIntensity:0.2,side:THREE.DoubleSide});
   grassMat.onBeforeCompile=function(sh){
     sh.uniforms.uTime={value:0};grassMat.userData.shader=sh;
     sh.vertexShader="uniform float uTime;\n"+sh.vertexShader.replace("#include <begin_vertex>",
@@ -6309,7 +6319,7 @@ function scatterOK(x,z,minH,maxSlope){
     h=heightAt(x,z);if(h>1.3&&slopeAt(x,z)<0.55)flPos.push([x,z]);}
   var flI=new THREE.InstancedMesh(grassCrossGeo(0.95,0.82),
     new THREE.MeshLambertMaterial({map:FLOWER_TEX,alphaTest:0.30,vertexColors:true,
-      emissive:0x2c4a16,emissiveIntensity:0.30,side:THREE.DoubleSide}),flPos.length);
+      emissive:0x24401a,emissiveIntensity:0.16,side:THREE.DoubleSide}),flPos.length);
   flPos.forEach(function(p,idx){
     h=heightAt(p[0],p[1]);
     dummy.position.set(p[0],h+0.38,p[1]);dummy.rotation.set(0,rnd()*6,0);
@@ -6414,7 +6424,7 @@ var clouds=[];
 (function distantMountains(){
   var mMat=new THREE.MeshBasicMaterial({vertexColors:true,fog:true});
   function peak(mx,mz,mh,mr,rockHex,snowHex,seedOff){
-    var SEG=42,LEV=18,posArr=[],colArr=[];
+    var SEG=30,LEV=12,posArr=[],colArr=[];
     var rock=new THREE.Color(rockHex),snow=new THREE.Color(snowHex),
         dark=new THREE.Color(rockHex).multiplyScalar(0.52),
         foothill=new THREE.Color(0x4a7d4a),tmp=new THREE.Color();
@@ -6678,14 +6688,15 @@ SHRINES.forEach(function(sh,idx){
   addPlatform(sh.x,sh.z,6.0,y+0.72);   /* walkable steps up to the door */
   addPlatform(sh.x,sh.z,4.6,y+1.45);
   /* temple body: side + back walls and a roof slab */
-  var wallM=stoneMat(0xa89a80),wallD=stoneMat(0x8d7f66);
+  var wallM=stoneMat(0xd6c9ab),wallD=stoneMat(0xb3a284);
   [[-5.2,0],[5.2,0]].forEach(function(px){
     var w=new THREE.Mesh(new THREE.BoxGeometry(1.1,6.4,8.6),wallM);
     w.position.set(px[0],4.65,-0.8);w.castShadow=true;w.receiveShadow=true;g.add(w);
   });
   var back=new THREE.Mesh(new THREE.BoxGeometry(11.5,6.4,1.1),wallM);
   back.position.set(0,4.65,-4.9);back.castShadow=true;back.receiveShadow=true;g.add(back);
-  var roofSlab=new THREE.Mesh(new THREE.BoxGeometry(12.2,0.8,10.6),wallD);
+  var roofSlab=new THREE.Mesh(new THREE.BoxGeometry(12.2,0.8,10.6),
+    new THREE.MeshLambertMaterial({color:theme.banner,map:roofTex}));
   roofSlab.position.set(0,8.2,-0.7);roofSlab.castShadow=true;roofSlab.receiveShadow=true;g.add(roofSlab);
   /* front facade with the door opening */
   [-3.25,3.25].forEach(function(px){
@@ -6744,7 +6755,7 @@ SHRINES.forEach(function(sh,idx){
     new THREE.MeshLambertMaterial({color:0xc9a24d,flatShading:true}));
   ring.position.y=10.6;ring.rotation.x=Math.PI/2.4;g.add(ring);
   var beam=new THREE.Mesh(new THREE.CylinderGeometry(0.85,1.5,90,14,1,true),
-    new THREE.MeshBasicMaterial({color:0xffa63c,transparent:true,opacity:0.30,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+    new THREE.MeshBasicMaterial({color:0xffa63c,transparent:true,opacity:0.19,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
   beam.position.y=54;g.add(beam);
   var light=new THREE.PointLight(0xff9d3c,20,24,1.7);light.position.set(0,5,5.5);g.add(light);
   scene.add(g);
@@ -9924,7 +9935,13 @@ function refreshHUD(){
   document.getElementById("hearts").innerHTML=h;
   document.getElementById("cGems").textContent=G.gems;
   document.getElementById("cSeeds").textContent=G.seeds;
-  document.getElementById("cShrines").textContent=G.shrines;
+  /* island: the counter is the 3 Prove (paravela progress);
+     world: the 3 ancient shrines. Never a confusing 0/3. */
+  var onIsland=(typeof ISLAND_START!=="undefined"&&!ISLAND_START.leftIsland);
+  document.getElementById("cShrines").textContent=
+    onIsland?(typeof syncIslandTrials==="function"?syncIslandTrials():ISLAND_START.trials):G.shrines;
+  var cIco=document.getElementById("cShrineIco");
+  if(cIco)cIco.textContent=onIsland?"⛩":"▲";
   var qa=document.getElementById("qApple"),qp=document.getElementById("qPotion");
   if(qa)qa.textContent=G.inv.apple;
   if(qp)qp.textContent=G.inv.potion;
@@ -10843,6 +10860,7 @@ function startGame(){
   if(window.speechSynthesis&&window.speechSynthesis.resume)
     try{window.speechSynthesis.resume();}catch(e){}
   document.getElementById("startOverlay").style.display="none";
+  document.body.classList.add("playing");
   resetAllInput();G.velX=0;G.velZ=0;
   G.camYaw=G.heading;G.camPitch=0.34;G.manualLookT=0;
   camPos.set(G.px-Math.sin(G.camYaw)*4.4,G.py+2.6,G.pz-Math.cos(G.camYaw)*4.4);
@@ -10978,7 +10996,7 @@ function updateButtonHints(){
     (typeof ISLAND_START==="undefined"||ISLAND_START.hasGlider)&&
     G.py>groundAt(G.px,G.pz,G.py)+1.1;
   btnGlideEl.classList.toggle("ready",!!canGlide);
-  if(canGlide&&G.vy<-11&&(!G._glideHintT||G.time-G._glideHintT>9)){
+  if(canGlide&&G.vy<-6&&(!G._glideHintT||G.time-G._glideHintT>9)){
     G._glideHintT=G.time;
     toast("🪂 Stai cadendo!","Premi PLANA per aprire la paravela!",1900);
   }
@@ -11145,7 +11163,26 @@ function tryJump(){
   }
 }
 function tryGlide(){
-  if(!G.started||G.grounded||G.swimming||G.inside>=0||G.riding)return;
+  if(!G.started||G.swimming||G.inside>=0||G.riding)return;
+  if(G.grounded){
+    /* standing at a drop with the paraglider (island edge, tower,
+       mountain): PLANA leaps forward and opens it in the air */
+    if(typeof ISLAND_START!=="undefined"&&ISLAND_START.hasGlider&&!G.climbing){
+      var gfx=Math.sin(G.heading),gfz=Math.cos(G.heading);
+      var dropAhead=G.py-groundAt(G.px+gfx*6.5,G.pz+gfz*6.5,G.py);
+      if(dropAhead>3.5){
+        doJump();G.velX=gfx*7.5;G.velZ=gfz*7.5;G._glideSoon=0.3;
+        toast("🪂 Via!","La paravela si apre: vola, eroe!",2200);
+      }else{
+        toast("🪂 Hai la paravela!","Salta da un posto alto e premi PLANA in aria",2600);
+      }
+    }else if(typeof ISLAND_START!=="undefined"&&!ISLAND_START.hasGlider){
+      if(typeof checkParavela==="function")checkParavela();
+      if(!ISLAND_START.hasGlider)
+        toast("🪂 Non hai ancora la paravela!","Supera le 3 Prove dell'Isola del Risveglio 🏝",2600);
+    }
+    return;
+  }
   if(typeof ISLAND_START!=="undefined"&&!ISLAND_START.hasGlider){
     if(typeof checkParavela==="function")checkParavela();
     if(ISLAND_START.hasGlider){/* unlocked just now: fall through and glide */}
@@ -11474,6 +11511,8 @@ function drainStamina(amount,dt){
   if(G.stamina<=0){G.stamina=0;G.exhausted=true;}
 }
 function updatePlayer(dt){
+  if(G._glideSoon>0){G._glideSoon-=dt;
+    if(G._glideSoon<=0&&!G.grounded&&!G.gliding)tryGlide();}
   var iv=inputVector();
   var inside=G.inside>=0,prevPx=G.px,prevPz=G.pz;
   if(padCam.x||padCam.y){           /* right stick: look around */
@@ -12741,7 +12780,7 @@ var skyStops=[
 var cA=new THREE.Color(),cB=new THREE.Color();
 function lerpColor(target,hexA,hexB,t){cA.setHex(hexA);cB.setHex(hexB);target.copy(cA).lerp(cB,t);}
 function updateDay(dt){
-  G.dayT=(G.dayT+dt/300)%1; /* full day = 5 minutes */
+  G.dayT=(G.dayT+dt/660)%1; /* full day = 11 minutes: golden light lasts */
   var t=G.dayT,i=0;
   while(i<skyStops.length-2&&t>skyStops[i+1].t)i++;
   var a=skyStops[i],b=skyStops[i+1];
@@ -13387,9 +13426,9 @@ function applyQuality(tier,announce){
   });
   if(typeof NEAR_GRASS!=="undefined"){
     NEAR_GRASS.mesh.count=Math.floor(NEAR_GRASS.full*
-      [0.8,0.64,0.46,0.3,0.18][QUALITY.tier]);
+      [0.72,0.55,0.38,0.24,0.14][QUALITY.tier]);
     if(NEAR_GRASS.fmesh)NEAR_GRASS.fmesh.count=Math.floor(NEAR_GRASS.ffull*
-      [0.8,0.64,0.46,0.3,0.18][QUALITY.tier]);
+      [0.8,0.66,0.5,0.34,0.2][QUALITY.tier]);
     NEAR_GRASS.ox=1e9; /* rebuild so newly-shown tufts are placed right */
   }
   var sr=SHADOW_RANGES[QUALITY.tier];
@@ -13453,23 +13492,26 @@ function qualityTick(dt){
      village loading in) must not pump the resolution up and down.
      Real trouble (<30 FPS) still reacts at once; a mild dip needs
      two slow readings in a row before stepping down. */
-  if(fps<24&&QUALITY.tier<4){
-    applyQuality(4,true); /* emergency: maximum fluidity, still sharp */
+  /* No announcement toasts and no up/down pumping: step down fast
+     when it is slow, climb back only after a long truly-fast stretch
+     (~9s above 58 FPS), so a tablet settles at a fluid tier. */
+  if(fps<30&&QUALITY.tier<4){
+    applyQuality(4,false); /* emergency: maximum fluidity, still sharp */
     QUALITY.good=0;QUALITY.bad=0;QUALITY.cooldown=3.2;
-  }else if(fps<38&&QUALITY.tier<4){
-    applyQuality(Math.min(4,QUALITY.tier+2),true);
+  }else if(fps<43&&QUALITY.tier<4){
+    applyQuality(Math.min(4,QUALITY.tier+2),false);
     QUALITY.good=0;QUALITY.bad=0;QUALITY.cooldown=2.8;
-  }else if(fps<52&&QUALITY.tier<4){
+  }else if(fps<54&&QUALITY.tier<4){
     QUALITY.bad=(QUALITY.bad||0)+1;QUALITY.good=0;
-    if(QUALITY.bad>=2){ /* ~1s under 52 FPS: step down, no waiting */
-      applyQuality(QUALITY.tier+1,true);
+    if(QUALITY.bad>=2){ /* ~1s under 54 FPS: step down, no waiting */
+      applyQuality(QUALITY.tier+1,false);
       QUALITY.bad=0;QUALITY.cooldown=3.0;
     }
-  }else if(fps>59&&QUALITY.tier>0){
+  }else if(fps>58.5&&QUALITY.tier>0){
     QUALITY.bad=0;QUALITY.good++;
-    if(QUALITY.good>=10){ /* climb back only after ~5s truly fast */
-      applyQuality(QUALITY.tier-1,true);
-      QUALITY.good=0;QUALITY.cooldown=4.5;
+    if(QUALITY.good>=16){
+      applyQuality(QUALITY.tier-1,false);
+      QUALITY.good=0;QUALITY.cooldown=5.0;
     }
   }else{QUALITY.good=0;QUALITY.bad=0;}
 }
@@ -13527,7 +13569,7 @@ function step(dt){
   lightTimer-=dt;
   if(lightTimer<=0){lightTimer=QUALITY.tier>=2?0.55:0.33;updateLightManager();updateChunkCulling();}
   mapTimer-=dt;
-  if(mapTimer<=0){mapTimer=QUALITY.tier>=2?0.38:0.22;if(G.started)drawMinimap();}
+  if(mapTimer<=0){mapTimer=QUALITY.tier>=2?0.5:0.25;if(G.started)drawMinimap();}
 }
 function frame(ts){
   requestAnimationFrame(frame);
@@ -17198,8 +17240,22 @@ revealedAreas.push({x:ISLAND_START.x,z:ISLAND_START.z,r:52});
   addPlatform(IX,IZ,ISLAND_START.r,IY);
   /* grassy top with crisp detail */
   var topTex=detailTex.clone();topTex.needsUpdate=true;topTex.repeat.set(16,16);
-  var top=new THREE.Mesh(new THREE.CircleGeometry(ISLAND_START.r,44),
-    new THREE.MeshLambertMaterial({color:0x82dc52,map:topTex}));
+  var topGeo=new THREE.CircleGeometry(ISLAND_START.r,44);
+  (function paintIslandTop(){
+    var pa=topGeo.attributes.position,cols=new Float32Array(pa.count*3);
+    var cIn=new THREE.Color(0x8fe063),cMid=new THREE.Color(0x57b83e),
+        cEdge=new THREE.Color(0x3d9440),cGold=new THREE.Color(0xd8e87a),tc=new THREE.Color();
+    for(var vi=0;vi<pa.count;vi++){
+      var vx=pa.getX(vi),vy=pa.getY(vi),vr=Math.sqrt(vx*vx+vy*vy)/ISLAND_START.r;
+      tc.copy(cIn).lerp(cMid,smooth(0.15,0.62,vr)).lerp(cEdge,smooth(0.62,1.0,vr));
+      var gn=fbm(vx*0.09+40,vy*0.09+9);
+      if(gn>0.62)tc.lerp(cGold,(gn-0.62)*1.15);
+      cols[vi*3]=tc.r;cols[vi*3+1]=tc.g;cols[vi*3+2]=tc.b;
+    }
+    topGeo.setAttribute("color",new THREE.BufferAttribute(cols,3));
+  })();
+  var top=new THREE.Mesh(topGeo,
+    new THREE.MeshLambertMaterial({vertexColors:true,map:topTex}));
   top.rotation.x=-Math.PI/2;top.position.y=0.02;top.receiveShadow=true;g.add(top);
   var rim=new THREE.Mesh(new THREE.CylinderGeometry(ISLAND_START.r,ISLAND_START.r-5,3.4,44,1,true),
     new THREE.MeshLambertMaterial({color:0x8a7a5e,map:rockTex,flatShading:true}));
@@ -17262,7 +17318,7 @@ revealedAreas.push({x:ISLAND_START.x,z:ISLAND_START.z,r:52});
   g.add(islFl);
   var islGr=new THREE.InstancedMesh(grassCrossGeo(1.3,0.88),
     new THREE.MeshLambertMaterial({map:GRASS_BLADE_TEX,alphaTest:0.30,vertexColors:true,
-      emissive:0x2c4a16,emissiveIntensity:0.36,side:THREE.DoubleSide}),650);
+      emissive:0x24401a,emissiveIntensity:0.2,side:THREE.DoubleSide}),650);
   for(var gi=0;gi<650;gi++){
     var ga=rnd()*6.28,gd=Math.sqrt(rnd())*34,gh=rr(0.6,1.05);
     dummy.position.set(Math.cos(ga)*gd,0.42*gh,Math.sin(ga)*gd);
@@ -17371,7 +17427,7 @@ var CUSTOM_SHRINES=[
   theme:{main:0x3ec95e,glow:0x8ee063,banner:0x1e7d46,carpet:0x1e5c3a,
    puzzle:"Le tre sfere del vento",hint:"Pilastri bassi e tre gradini larghi dorati: sali camminando, senza saltare, e tocca le sfere verdi!"},
   rewardText:"+30 gemme ◆"},
- {idx:5,island:true,name:"Sacrario della Forza",x:-94,z:100,y:48,rot:-2.4,kind:"guardians",guardians:2,guardianHp:3,
+ {idx:5,island:true,name:"Sacrario della Forza",x:-94,z:100,y:48,rot:-2.4,kind:"guardians",guardians:2,guardianHp:2,
   theme:{main:0xe84a3c,glow:0xff8a6e,banner:0x8c2e2e,carpet:0x6e2a2a,
    puzzle:"I guardiani di pietra",hint:"Sconfiggi i 2 guardiani con pugni 👊 o spada ⚔ e schiva ⚡: lasceranno cadere armi!"},
   rewardText:"+30 gemme ◆"},
@@ -17419,7 +17475,7 @@ function giveParavela(source,quiet){
   if(ISLAND_START.hasGlider){G.stats.glider=1;return false;}
   ISLAND_START.hasGlider=true;G.stats.glider=1;
   hero.glider.visible=true;
-  setTimeout(function(){if(!G.gliding)hero.glider.visible=false;},3200);
+  setTimeout(function(){if(!G.gliding)hero.glider.visible=false;},4600);
   SFX.win();padBuzz(0.7,0.9,520);
   burst(G.px,G.py+2.6,G.pz,0xffd94d,90,5.2,1.4,2,4);
   burst(G.px,G.py+2.6,G.pz,0x53c8ff,50,4.2,1.2,2,3.4);
@@ -17451,8 +17507,8 @@ function buildCustomShrine(def){
   def.discovered=!!def.island;
   var g=new THREE.Group();g.position.set(def.x,y,def.z);g.rotation.y=def.rot;scene.add(g);
   def.group=g;
-  var wallM=new THREE.MeshLambertMaterial({color:0xa89a80,map:stoneTex});
-  cyl(5.2,6.0,0.8,0x8d8574,0,0.4,0,g,16);
+  var wallM=new THREE.MeshLambertMaterial({color:0xdccfb2,map:stoneTex});
+  cyl(5.2,6.0,0.8,0xa99a7c,0,0.4,0,g,16);
   cyl(4.3,5.0,0.7,0xa39a86,0,1.1,0,g,16);
   addPlatform(def.x,def.z,5.6,y+0.72);
   addPlatform(def.x,def.z,4.4,y+1.45);
@@ -17462,8 +17518,12 @@ function buildCustomShrine(def){
   });
   var back=new THREE.Mesh(new THREE.BoxGeometry(9.9,6.0,1.1),wallM);
   back.position.set(0,4.4,-4.3);back.castShadow=true;g.add(back);
-  var roof=new THREE.Mesh(new THREE.BoxGeometry(10.6,0.8,9.4),wallM);
+  var roof=new THREE.Mesh(new THREE.BoxGeometry(10.6,0.8,9.4),
+    new THREE.MeshLambertMaterial({color:def.theme.banner,map:roofTex}));
   roof.position.set(0,7.8,-0.5);roof.castShadow=true;g.add(roof);
+  var roofTrim=new THREE.Mesh(new THREE.BoxGeometry(10.9,0.22,9.7),
+    new THREE.MeshLambertMaterial({color:0xffd94d,emissive:0xc9962e,emissiveIntensity:0.55}));
+  roofTrim.position.set(0,7.32,-0.5);g.add(roofTrim);
   [-2.9,2.9].forEach(function(px){
     var seg=new THREE.Mesh(new THREE.BoxGeometry(3.4,6.0,1.1),wallM);
     seg.position.set(px,4.4,2.9);seg.castShadow=true;g.add(seg);
@@ -17491,7 +17551,7 @@ function buildCustomShrine(def){
     new THREE.MeshLambertMaterial({color:def.theme.glow,emissive:def.theme.main,emissiveIntensity:1.7,flatShading:true}));
   cry.position.y=10.0;cry.scale.y=1.55;g.add(cry);def.crystal=cry;
   var beam=new THREE.Mesh(new THREE.CylinderGeometry(0.8,1.4,80,12,1,true),
-    new THREE.MeshBasicMaterial({color:def.theme.main,transparent:true,opacity:0.28,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+    new THREE.MeshBasicMaterial({color:def.theme.main,transparent:true,opacity:0.18,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
   beam.position.y=48;g.add(beam);def.beam=beam;
   var light=new THREE.PointLight(def.theme.main,18,22,1.7);
   light.position.set(0,4.6,5);g.add(light);def.light=light;
@@ -17771,8 +17831,18 @@ function customPuzzleProgress(it,def){
   SFX.pickup();padBuzz(0.4,0.55,200);
   if(c.count>=c.need){
     openGate(it,"Enigma risolto: prendi la Sfera Luminosa sull'altare!");
-    narrate("La griglia si apre. La Sfera Luminosa ti aspetta sull'altare, eroe.");
-    setObjective("✦ "+def.name+" · Griglia aperta: prendi la Sfera Luminosa ✦");
+    if(def.island){
+      /* PARAVELA GARANTITA: on the island the sphere flies to the hero
+         by itself a moment later. Solving the puzzle IS taking the
+         sphere: no gate, altar step or exit timing can ever lose it. */
+      it._sphereFlyT=1.15;
+      toast("✦ Enigma risolto! ✦","La Sfera Luminosa vola da te, eroe!",3400);
+      narrate("Enigma risolto! La Sfera Luminosa vola da te, eroe.");
+      setObjective("✦ "+def.name+" · La Sfera Luminosa vola da te ✦");
+    }else{
+      narrate("La griglia si apre. La Sfera Luminosa ti aspetta sull'altare, eroe.");
+      setObjective("✦ "+def.name+" · Griglia aperta: prendi la Sfera Luminosa ✦");
+    }
   }else{
     toast("✦ "+def.theme.puzzle+": "+c.count+" di "+c.need,def.theme.hint,3000);
     setObjective("✦ "+def.name+" · "+def.theme.puzzle+": "+c.count+" di "+c.need);
@@ -17801,7 +17871,7 @@ tryAttack=function(){
   it.custom.guardians.forEach(function(gr){
     if(gr.dead)return;
     var dx=gr.x-G.px,dz=gr.z-G.pz,d=Math.sqrt(dx*dx+dz*dz);
-    if(d<reach+0.9&&Math.abs(G.py-0)<3.4&&((dx*fx+dz*fz)/(d||1)>0.05||d<1.6)){
+    if(d<reach+1.7&&Math.abs(G.py-0)<3.6&&((dx*fx+dz*fz)/(d||1)>-0.25||d<2.2)){
       gr.hp-=weaponDamage();gr.flash=0.25;
       gr.x+=dx/(d||1)*0.7;gr.z+=dz/(d||1)*0.7;
       burst(gr.x,2.2,gr.z,0xd8e2f0,20,3,0.7,4,2);
@@ -18087,6 +18157,19 @@ function updateIsland(dt){
     }
     return;
   }
+  /* island sphere flying to the hero after a solved puzzle */
+  if(G.inside>=4){
+    var itF=INTERIORS[G.inside];
+    if(itF&&itF._sphereFlyT>0&&!itF.solved){
+      itF._sphereFlyT-=dt;
+      if(itF.sphereGroup){
+        itF.sphereGroup.position.x+=(G.px-itF.cx-itF.sphereGroup.position.x)*Math.min(1,dt*3.2);
+        itF.sphereGroup.position.z+=(G.pz-itF.cz-itF.sphereGroup.position.z)*Math.min(1,dt*3.2);
+        itF.sphereGroup.position.y+=((G.py+2.0)-itF.sphereGroup.position.y)*Math.min(1,dt*3.2);
+      }
+      if(itF._sphereFlyT<=0)completeShrine(itF.idx);
+    }
+  }
   /* custom puzzle logic */
   if(G.inside>=4){
     var it2=INTERIORS[G.inside];
@@ -18095,11 +18178,11 @@ function updateIsland(dt){
       it2.custom.items.forEach(function(item){
         if(item.done)return;
         var dx=G.px-item.x,dz=G.pz-item.z,d2=dx*dx+dz*dz;
-        if(item.kind==="orb"&&d2<5.6&&G.py>=item.y-1.35&&G.py<item.y+1.1){ /* reach the orb from the steps/top, not from the floor */
+        if(item.kind==="orb"&&d2<9.5&&G.py>=item.y-2.0&&G.py<item.y+1.4){ /* reach the orb from the steps/top, not from the floor */
           item.done=true;item.mesh.visible=false;
           burst(item.x,item.y,item.z,def2.theme.glow,34,3.8,0.9,2.5,2.8);
           customPuzzleProgress(it2,def2);
-        }else if(item.kind==="brazier"&&d2<6.8&&G.py<2.6){
+        }else if(item.kind==="brazier"&&d2<11&&G.py<2.8){
           item.done=true;item.flame.visible=true;it2.flames.push(item.flame);
           burst(item.x,2.8,item.z,0xff9d3c,36,3.4,0.9,2,3);
           customPuzzleProgress(it2,def2);
@@ -18127,7 +18210,7 @@ function updateIsland(dt){
         gr.group.rotation.y=gr.heading;
         gr.hitCd=Math.max(0,gr.hitCd-dt);
         if(d>1.9&&d<17){
-          var sp=2.35;
+          var sp=def2.island?1.85:2.35;
           gr.x+=dx/d*sp*dt;gr.z+=dz/d*sp*dt;
           gr.phase+=dt*7;
         }
@@ -18136,7 +18219,7 @@ function updateIsland(dt){
         gr.group.position.set(gr.x-it2.cx,Math.abs(Math.sin(gr.phase))*0.14,gr.z-it2.cz);
         gr.group.rotation.z=Math.sin(gr.phase)*0.05;
         if(d<2.1&&gr.hitCd<=0&&G.hurtCd<=0){
-          gr.hitCd=1.25;
+          gr.hitCd=def2.island?1.7:1.25;
           hurtPlayer(1,gr.x,gr.z);
           toast("🗿 Il guardiano ti ha colpito!","Schiva ⚡ al momento giusto e contrattacca!",2200);
         }
@@ -18253,7 +18336,7 @@ var fox=(function(){
   /* warm spirit glow */
   var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:DOT_TEX,color:0xffb45e,
     transparent:true,opacity:0.42,depthWrite:false,blending:THREE.AdditiveBlending}));
-  glow.scale.set(3.6,3.6,1);glow.position.y=0.95;g.add(glow);
+  glow.scale.set(2.5,2.5,1);glow.position.y=0.95;g.add(glow);
   g.position.set(G.px+2.6,G.py,G.pz+2.2);
   g.traverse(function(o){if(o.isMesh)o.castShadow=false;});
   scene.add(g);
@@ -21487,7 +21570,7 @@ VETTA.y=heightAt(VETTA.x,VETTA.z);
 var NEAR_GRASS=(function(){
   var N=8200,AREA=63,STEP=AREA/Math.ceil(Math.sqrt(N));
   var mat=new THREE.MeshLambertMaterial({map:GRASS_BLADE_TEX,alphaTest:0.30,vertexColors:true,
-    emissive:0x2c4a16,emissiveIntensity:0.36,side:THREE.DoubleSide});
+    emissive:0x24401a,emissiveIntensity:0.2,side:THREE.DoubleSide});
   mat.onBeforeCompile=function(sh){
     sh.uniforms.uTime={value:0};
     sh.uniforms.uHero={value:new THREE.Vector3(0,-99,0)};
@@ -21508,7 +21591,7 @@ var NEAR_GRASS=(function(){
       "  transformed.xz+=normalize(toHero)*push*0.55*bend;\n"+
       "#endif\n");
   };
-  var mesh=new THREE.InstancedMesh(grassCrossGeo(1.52,1.0),mat,N);
+  var mesh=new THREE.InstancedMesh(grassCrossGeo(1.68,1.1),mat,N);
   mesh.frustumCulled=false;
   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   /* deterministic local layout, shuffled so tier thinning stays even */
@@ -21536,7 +21619,7 @@ var NEAR_GRASS=(function(){
   var FN=1300;
   var fmesh=new THREE.InstancedMesh(grassCrossGeo(0.95,0.82),
     new THREE.MeshLambertMaterial({map:FLOWER_TEX,alphaTest:0.30,vertexColors:true,
-      emissive:0x2c4a16,emissiveIntensity:0.30,side:THREE.DoubleSide}),FN);
+      emissive:0x24401a,emissiveIntensity:0.16,side:THREE.DoubleSide}),FN);
   fmesh.frustumCulled=false;
   fmesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   var fseeds=[];
@@ -21915,7 +21998,7 @@ G.stats.weaponDrops=0;G.stats.weaponPickups=0;
   });
   var bedFl=new THREE.InstancedMesh(grassCrossGeo(0.95,0.82),
     new THREE.MeshLambertMaterial({map:FLOWER_TEX,alphaTest:0.30,vertexColors:true,
-      emissive:0x2c4a16,emissiveIntensity:0.30,side:THREE.DoubleSide}),110);
+      emissive:0x24401a,emissiveIntensity:0.16,side:THREE.DoubleSide}),110);
   var bedCol=new THREE.Color();
   for(var bf=0;bf<110;bf++){
     var bed=[[5.9,4.9],[5.9,-4.9],[-1.5,5.2]][bf%3];
