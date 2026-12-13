@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>Regno di Auria — Più Veloce, Paravela Garantita, Più Bello</title>
+<title>Regno di Auria — Nuova Fase: Fluido, Luminoso, Fisica Vera</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#f7c873; }
@@ -301,9 +301,9 @@
     .controls { gap:4px 10px; margin:8px 0 2px; }
     .btNote { display:none; }
     .bigbtn { margin-top:9px; font-size:20px; padding:10px 40px; min-height:52px; }
-    #minimap { width:72px; height:72px; }
+    #minimap { width:68px; height:68px; }
     #mapWrap { right:8px; }
-    #topBtns { flex-wrap:wrap; width:158px; justify-content:flex-end; margin-left:auto; }
+    #topBtns { flex-wrap:wrap; width:148px; justify-content:flex-end; margin-left:auto; }
     .pillbtn { font-size:11px; padding:5px 8px; min-height:32px; }
     #clock { font-size:11.5px; }
     .quickbtn { min-height:36px; font-size:13px; padding:3px 7px; }
@@ -312,7 +312,7 @@
     .counter { padding:2px 7px; }
     #hearts { font-size:19px; } #staminaWrap { width:92px; }
     #objective { top:calc(142px + env(safe-area-inset-top,0px)); left:10px; transform:none;
-      font-size:12px; padding:5px 10px; max-width:52vw; white-space:normal; text-align:left; border-radius:14px; }
+      font-size:12px; padding:5px 10px; max-width:46vw; white-space:normal; text-align:left; border-radius:14px; }
     #compass { width:38vw; }
     .controls { font-size:12.5px; }
     #speech { bottom:calc(262px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))); }
@@ -326,7 +326,7 @@
     #btnDodge { width:58px; height:58px; right:98px; bottom:146px; }
     #joyBase { width:116px; height:116px; left:14px; }
     #questTracker { top:calc(196px + env(safe-area-inset-top,0px)); left:10px; transform:none;
-      font-size:11.5px; max-width:52vw; white-space:normal; text-align:left; border-radius:12px; }
+      font-size:11.5px; max-width:46vw; white-space:normal; text-align:left; border-radius:12px; }
     #deviceStatus { top:calc(238px + env(safe-area-inset-top,0px)); font-size:11.5px; }
     #betaBadge { display:none; }
   }
@@ -372,7 +372,7 @@
 <div class="hud" id="speech"></div>
 <button class="hud" id="prompt" type="button"></button>
 <div class="hud" id="hurt"></div>
-<div class="hud" id="betaBadge">⚡ PIÙ VELOCE · 🪂 PARAVELA GARANTITA · 🌈 PIÙ BELLO</div>
+<div class="hud" id="betaBadge">✦ NUOVA FASE · ⚡ FLUIDO · 🌈 LUMINOSO · 🪂 PARAVELA GARANTITA ✦</div>
 <div class="hud" id="fpsHud">⚡ -- FPS</div>
 <div id="fadeVeil"></div>
 
@@ -399,12 +399,12 @@
   <div class="card">
    <div id="startScroll">
     <h1>REGNO DI AURIA</h1>
-    <div class="newBanner">⚡ PIÙ VELOCE SUL TABLET · 🪂 PARAVELA GARANTITA · 🌈 PIÙ BELLO</div>
+    <div class="newBanner">✦ NUOVA FASE ✦<br>⚡ FLUIDO SU TABLET E TELEFONO · 🌈 LUMINOSO · 🪂 PARAVELA GARANTITA</div>
     <h2>AVVENTURA 3D OPEN WORLD</h2>
-    <div class="newChips"><span>⚡ Veloce su tablet e telefono: si regola da solo</span><span>🪂 3 Prove = paravela subito, garantita</span><span>🏠 Ti svegli nella casetta sull'isola</span><span>⚔🛡 Spade e scudi cadono dai mostri</span><span>🌿 Erba vera e fiori che ondeggiano</span><span>🏔 Montagne vere con neve scintillante</span><span>⛩ Sacrari facili, piattaforme solide</span><span>🧗 Tieni premuto SCALA per arrampicarti</span><span>🦊 Fiammetta, 🐉 Lumen, 🐢 Ondina, 🦄 Lumi</span><span>📜 Storia, Colossi, Calbarico e 110+ missioni</span></div>
+    <div class="newChips"><span>⚡ Veloce su tablet e telefono: si regola da solo</span><span>🪂 3 Prove = paravela subito, garantita</span><span>🏠 Ti svegli nella casetta sull'isola</span><span>⚔🛡 Spade e scudi cadono dai mostri</span><span>🌿 Erba vera e fiori che ondeggiano</span><span>🏔 Montagne vere con neve scintillante</span><span>⛩ Sacrari facili, piattaforme solide</span><span>🧗 Tieni premuto SCALA per arrampicarti</span><span>🦊 Fiammetta, 🐉 Lumen, 🐢 Ondina, 🦄 Lumi</span><span>📜 Storia, Colossi, Calbarico e 110+ missioni</span><span>✨ Sentiero di lucciole dorate dalla casetta all'altare</span><span>🌲 Pini veri sulle montagne innevate</span><span>🧗 SCALA non si stacca più: presa sicura</span></div>
     <p>Ti svegli <b>nel letto di una casetta 🏠 sull'Isola del Risveglio 🏝</b>, alta sopra le nuvole, <b>disarmato</b>: esci dalla porta, esplora l'isola, supera le <b>tre Prove</b> e conquista la <b>paravela 🪂</b>. <b>Spade, scudi e altre armi ⚔🛡 cadono dai mostri sconfitti</b>: raccoglili da terra! Grafica <b>✨ nitida e fluida</b> che si regola da sola sul tuo telefono e <b>🔊 voce narrante</b> in italiano che racconta la storia.</p>
     <p class="mission">✦ Storia principale: Capitolo 1 — Il risveglio nella casetta ✦<br>
-    <span style="font-weight:700;font-size:13.5px">Supera le 3 Prove dell'Isola, prendi la paravela e vola nel regno: Saggio, 6 Torri, 3 Sacrari, Colossi… poi la Cripta per il Capitolo 6 e la Festa della Luce! Nel diario 📜 più di 110 missioni, col Capitolo 7: Fiammetta 🦊 e il Boomerang 🪃, e il Capitolo 8: cavalca Lumen 🐉 il drago di cristallo e vola sulle Isole del Cielo! Poi il Capitolo 9: nel Cerchio di Pietre 🎵 ascolta la melodia antica, ripetila con le 7 Pietre Musicali e conquista l'Ocarina di Auria 🪈! E il Capitolo 10: al Molo delle Perle cavalca Ondina 🐢, la tartaruga gigante, raccogli le 6 Perle del Lago 🦪 e attraversa i Cerchi di Bolle 🫧! Infine il Capitolo 11: al Prato Arcobaleno (sud-ovest, tra fattoria e funghi) cavalca Lumi 🦄, l'unicorno arcobaleno: salta, batti le ali per il doppio salto, raccogli i 7 Fiori Arcobaleno 🌈🌸 e attraversa i 6 Anelli in cielo! E ora la grafica è bellissima al 1000%: erba vera 🌿 densa con punte dorate che ondeggia col vento e si piega ai tuoi passi, fiori veri 🌸 con gli steli, montagne vere 🏔 con creste affilate, rocce a strati, ghiaioni e neve scintillante, uccelli nel cielo dorato e il Sentiero della Vetta a tornanti fino alla bandiera sulla cima! L'eroe sta fermo se non tocchi niente, cammina libero nei prati e nei sentieri senza restare bloccato da sassi piccoli, cespugli o gradini bassi (li sale da solo, senza saltare), e i sacrari sotterranei sono luminosi con un cartello d’aiuto all’ingresso. Ora la fisica è vera: nei sacrari sali sopra blocchi, gradini e piattaforme senza attraversarli (nel Sacrario del Vento sali sui pilastri dorati fino alle sfere!), e tenendo premuto 🧗 SCALA ti arrampichi davvero su pareti, torri e montagne.</span></p>
+    <span style="font-weight:700;font-size:13.5px">Supera le 3 Prove dell'Isola, prendi la paravela e vola nel regno: Saggio, 6 Torri, 3 Sacrari, Colossi… poi la Cripta per il Capitolo 6 e la Festa della Luce! Nel diario 📜 più di 110 missioni, col Capitolo 7: Fiammetta 🦊 e il Boomerang 🪃, e il Capitolo 8: cavalca Lumen 🐉 il drago di cristallo e vola sulle Isole del Cielo! Poi il Capitolo 9: nel Cerchio di Pietre 🎵 ascolta la melodia antica, ripetila con le 7 Pietre Musicali e conquista l'Ocarina di Auria 🪈! E il Capitolo 10: al Molo delle Perle cavalca Ondina 🐢, la tartaruga gigante, raccogli le 6 Perle del Lago 🦪 e attraversa i Cerchi di Bolle 🫧! Infine il Capitolo 11: al Prato Arcobaleno (sud-ovest, tra fattoria e funghi) cavalca Lumi 🦄, l'unicorno arcobaleno: salta, batti le ali per il doppio salto, raccogli i 7 Fiori Arcobaleno 🌈🌸 e attraversa i 6 Anelli in cielo! E ora la grafica è bellissima al 1000%: erba vera 🌿 densa con punte dorate che ondeggia col vento e si piega ai tuoi passi, fiori veri 🌸 con gli steli, montagne vere 🏔 con creste affilate, rocce a strati, ghiaioni e neve scintillante, uccelli nel cielo dorato e il Sentiero della Vetta a tornanti fino alla bandiera sulla cima! L'eroe sta fermo se non tocchi niente, cammina libero nei prati e nei sentieri senza restare bloccato da sassi piccoli, cespugli o gradini bassi (li sale da solo, senza saltare), e i sacrari sotterranei sono luminosi con un cartello d’aiuto all’ingresso. Ora la fisica è vera: nei sacrari sali sopra blocchi, gradini e piattaforme senza attraversarli (nel Sacrario del Vento sali sui pilastri dorati fino alle sfere!), e tenendo premuto 🧗 SCALA ti arrampichi davvero su pareti, torri e montagne, con la presa sicura anche se il dito scivola un attimo. Fuori dalla casetta segui il <b>sentiero di lucciole dorate ✨</b> fino all'altare del Saggio, tra prati fioriti e pini veri sulle montagne.</span></p>
     <div class="controls">
       <span><b>Joystick</b> — muoviti</span><span><b>Trascina</b> — guarda intorno, poi la visuale torna dietro di te</span>
       <span><b>⚔ ATTACCA</b> — spada</span><span><b>⬆ SALTA</b> — salta</span>
@@ -439,7 +439,7 @@
 <div class="overlay" id="missionsOverlay">
   <div class="card">
     <h1 style="font-size:clamp(26px,6vw,38px)">📜 DIARIO DELLE MISSIONI</h1>
-    <h2>REGNO DI AURIA · GRAFICA BELLISSIMA</h2>
+    <h2>REGNO DI AURIA · NUOVA FASE FLUIDA E LUMINOSA</h2>
     <p class="mission">✦ Principale: risolvi i 3 Sacrari antichi (<span id="mShrines">0</span>/3) ✦<br><span style="font-size:13px" id="mShrinesExtra">Sacrari dell'Isola: 0/3 · Sacrari segreti: 0/4 · Totale sacrari sotterranei: 10</span><br><span style="font-size:13px">Missioni secondarie completate: <span id="mDone">0</span>/<span id="mTotal">0</span></span></p>
     <div id="missionList"></div>
     <button class="bigbtn" id="btnCloseMissions" type="button">CHIUDI</button>
@@ -5540,18 +5540,18 @@ function groundAt(x,z,refY){
    and animals visible across almost the whole world: a weak tablet
    paid for all of it every frame. Now the pixel budget and the view
    ranges step down together, and gentle aerial fog hides the edge. */
-var PIXEL_RATIOS=[1.9,1.62,1.4,1.22,1.06],SHADOW_EVERY=[5,7,9,13,18];
-var PIXEL_BUDGETS=[1950000,1580000,1240000,940000,700000];
-var SHADOW_SIZES=[1024,896,704,576,448];
+var PIXEL_RATIOS=[1.9,1.58,1.34,1.16,1.02],SHADOW_EVERY=[5,8,11,16,24];
+var PIXEL_BUDGETS=[1950000,1500000,1080000,820000,640000];
+var SHADOW_SIZES=[1024,832,640,512,384];
 var SHADOW_RANGES=[36,32,27,22,18];
 var THIN_FACTORS=[0.62,0.46,0.32,0.2,0.12];       /* grass/flowers/bushes density */
 var LIGHT_BUDGETS=[2,2,1,1,1];                 /* active point lights (of 13) */
-var DETAIL_DISTS=[72,60,47,36,27];           /* grass/flower chunk view range */
-var TREE_DISTS=[195,168,142,114,88];           /* tree/rock chunk view range */
+var DETAIL_DISTS=[72,58,44,34,26];           /* grass/flower chunk view range */
+var TREE_DISTS=[195,162,132,106,82];           /* tree/rock chunk view range */
 var FOG_BASE=[0.00105,0.00125,0.00155,0.00195,0.00245]; /* aerial perspective */
 var CLOUD_COUNTS=[13,10,7,5,3];
-var STATIC_DISTS=[108,92,75,59,45]; /* houses/props view range */
-var ENTITY_DISTS=[102,86,69,53,41]; /* animals/pickups view range */
+var STATIC_DISTS=[108,88,70,55,42]; /* houses/props view range */
+var ENTITY_DISTS=[102,82,64,50,39]; /* animals/pickups view range */
 var MERGED_DISTS=[205,178,152,124,97]; /* merged static chunk range */
 var QUALITY={tier:0,mode:"auto", /* nitida automatica: adapts only if needed */
              acc:0,frames:0,good:0,fps:60,cooldown:0,age:0,showFps:false};
@@ -5572,8 +5572,8 @@ else{
   var _cores=navigator.hardwareConcurrency||8;
   var _mem=navigator.deviceMemory||8;
   var _touch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
-  if(_mem<=3||_cores<=4)QUALITY.tier=3;      /* weak tablet: fluid first */
-  else if(_touch)QUALITY.tier=2;             /* every phone/tablet starts fluid,
+  if(_mem<=2||_cores<=4)QUALITY.tier=4;      /* very weak device: maximum fluidity */
+  else if(_touch)QUALITY.tier=3;             /* every phone/tablet starts fluid,
                                                 climbs back only if truly fast */
 }
 QUALITY.startTier=QUALITY.tier;
@@ -10711,7 +10711,7 @@ window.addEventListener("keydown",function(e){
 function beginChapter(n,title){
   G.story.chapter=n;
   document.getElementById("chSmall").textContent=
-    n>=5?"CAPITOLO FINALE":"CAPITOLO "+n;
+    "CAPITOLO "+n;
   document.getElementById("chTitle").textContent=title;
   var card=document.getElementById("chapterCard");
   card.classList.add("show");
@@ -11550,7 +11550,11 @@ function updatePlayer(dt){
   G.swimming=inWater&&!G.grounded||(inWater&&G.py<=WATER_Y-0.2);
   if(G.swimming){G.gliding=false;hero.glider.visible=false;G.stats.swam=true;}
 
-  var climbKey=(G.climbHeld||G.mouseClimb||keys.KeyC||padClimb);
+  var climbKeyRaw=(G.climbHeld||G.mouseClimb||keys.KeyC||padClimb);
+  if(climbKeyRaw)G._climbHeldT=G.time;
+  /* presa sicura: if the finger slips off SCALA for a blink while
+     climbing, the hero keeps his grip instead of falling */
+  var climbKey=climbKeyRaw||(G.climbing&&G.time-(G._climbHeldT||-9)<0.22);
   /* holding SCALA is enough: no joystick needed to start or keep climbing */
   var wantClimb=!inside&&!G.riding&&climbKey&&!G.swimming&&!G.exhausted;
   var speed=(G.riding?14.2:6.4)*(G.upgrades.boots&&!G.riding?1.17:1);
@@ -11649,7 +11653,7 @@ function updatePlayer(dt){
     var gz=(heightAt(G.px,G.pz+1.3)-heightAt(G.px,G.pz-1.3))/2.6;
     var grad=mx*gx+mz*gz;
     var slopeHere=Math.sqrt(gx*gx+gz*gz);
-    if(wantClimb&&slopeHere>0.40){
+    if(wantClimb&&slopeHere>0.34){
       /* holding SCALA on any real slope starts the climb at once,
          whichever way the joystick points: always up the fall line */
       G.climbing=true;G.grounded=false;G.climbWall=null;
@@ -11675,7 +11679,7 @@ function updatePlayer(dt){
       var ob=nearObs[oi];
       if(ob.disabled||ob.r<0.58||ob.top<G.py+1.55)continue;
       var odx=G.px-ob.x,odz=G.pz-ob.z,od=Math.sqrt(odx*odx+odz*odz)||0.001;
-      if(od>ob.r+1.75)continue;
+      if(od>ob.r+2.0)continue;
       if(moving&&(mx*odx+mz*odz)/od>0.72)continue; /* clearly moving away */
       G.climbing=true;G.grounded=false;G.vy=0;
       G.climbWall={x:ob.x,z:ob.z,r:ob.r,top:ob.top,ang:Math.atan2(odx,odz)};
@@ -11700,15 +11704,15 @@ function updatePlayer(dt){
     var bestM=null,bestMd=1e9;
     for(var mi=0;mi<itM.platforms.length;mi++){
       var mp2=itM.platforms[mi];
-      if(mp2.y<=G.py+0.35||mp2.y>G.py+4.3)continue;
-      if(G.px<mp2.minX-1.65||G.px>mp2.maxX+1.65||
-         G.pz<mp2.minZ-1.65||G.pz>mp2.maxZ+1.65)continue;
+      if(mp2.y<=G.py+0.12||mp2.y>G.py+4.3)continue;
+      if(G.px<mp2.minX-1.9||G.px>mp2.maxX+1.9||
+         G.pz<mp2.minZ-1.9||G.pz>mp2.maxZ+1.9)continue;
       var mdx=G.px-clamp(G.px,mp2.minX,mp2.maxX);
       var mdz=G.pz-clamp(G.pz,mp2.minZ,mp2.maxZ);
       var md2=mdx*mdx+mdz*mdz+(mp2.y-G.py)*0.12;
       if(md2<bestMd){bestMd=md2;bestM=mp2;}
     }
-    if(itM.block&&2.1>G.py+0.35&&2.1<=G.py+4.3&&
+    if(itM.block&&2.1>G.py+0.12&&2.1<=G.py+4.3&&
        Math.abs(G.px-itM.block.x)<2.35&&Math.abs(G.pz-itM.block.z)<2.35){
       var bdx=G.px-clamp(G.px,itM.block.x-1.05,itM.block.x+1.05);
       var bdz=G.pz-clamp(G.pz,itM.block.z-1.05,itM.block.z+1.05);
@@ -11906,6 +11910,37 @@ function updatePlayer(dt){
       G.px=proxy.x;G.pz=proxy.z;
     }
   }
+  /* cammino libero: if the hero is wedged against a corner while
+     the player keeps pushing, slide him sideways along the wall
+     instead of leaving him stuck (never through the wall). */
+  if(moving&&G.grounded&&!G.climbing&&!G.swimming&&!G.riding){
+    var movedNow=Math.sqrt((G.px-prevPx)*(G.px-prevPx)+
+                           (G.pz-prevPz)*(G.pz-prevPz));
+    if(movedNow<dt*1.1){
+      G._stuckT=(G._stuckT||0)+dt;
+      if(G._stuckT>0.7&&G.time-(G._unstuckCd||-9)>2.5){
+        G._stuckT=0;G._unstuckCd=G.time;
+        var sideSign=(G._unstuckFlip=!G._unstuckFlip)?1:-1;
+        for(var us=0;us<2;us++){
+          var ux=G.px+Math.cos(G.heading)*0.62*sideSign;
+          var uz=G.pz-Math.sin(G.heading)*0.62*sideSign;
+          var ug=inside?interiorGround(ux,uz,G.py):groundAt(ux,uz,G.py);
+          if(ug-G.py<=1.5){
+            if(!inside){
+              var uproxy={x:ux,z:uz,y:G.py};
+              collideObstacles(uproxy,0.26);
+              ux=uproxy.x;uz=uproxy.z;
+            }
+            G.px=ux;G.pz=uz;
+            if(inside)collideInterior();
+            burst(G.px,G.py+0.25,G.pz,0xd8e8c8,7,1.5,0.5,3,0.7);
+            break;
+          }
+          sideSign=-sideSign;
+        }
+      }
+    }else G._stuckT=0;
+  }else G._stuckT=0;
   /* walk cycle + footsteps */
   var hSpeed=Math.sqrt(vx*vx+vz*vz);
   if((G.grounded||G.climbing||G.swimming)&&hSpeed>0.4){
@@ -13411,8 +13446,11 @@ function updateLightManager(force){
 /* ---- adaptive quality ---- */
 function applyQuality(tier,announce){
   QUALITY.tier=clamp(tier,0,4);
-  renderer.setPixelRatio(effectivePixelRatio());
-  renderer.setSize(window.innerWidth,window.innerHeight);
+  var wantPR=effectivePixelRatio();
+  if(Math.abs(renderer.getPixelRatio()-wantPR)>0.01){
+    renderer.setPixelRatio(wantPR);
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  }
   sun.castShadow=!SOFTWARE_GL&&QUALITY.tier<4;
   var wantShadow=SOFTWARE_GL?512:SHADOW_SIZES[QUALITY.tier];
   if(sun.shadow.mapSize.x!==wantShadow){
@@ -13509,9 +13547,9 @@ function qualityTick(dt){
     }
   }else if(fps>58.5&&QUALITY.tier>0){
     QUALITY.bad=0;QUALITY.good++;
-    if(QUALITY.good>=16){
+    if(QUALITY.good>=10){
       applyQuality(QUALITY.tier-1,false);
-      QUALITY.good=0;QUALITY.cooldown=5.0;
+      QUALITY.good=0;QUALITY.cooldown=4.0;
     }
   }else{QUALITY.good=0;QUALITY.bad=0;}
 }
@@ -13578,7 +13616,8 @@ function frame(ts){
     var rawDt=(ts-lastTs)/1000;
     var dt=Math.min(0.066,rawDt);
     lastTs=ts;
-    qualityTick(Math.min(rawDt,1));
+    if(rawDt>0.25){acc=0;QUALITY.acc=0;QUALITY.frames=0;}
+    else qualityTick(rawDt);
     acc+=dt;
     /* on weaker tiers the logic runs at 30 Hz with bigger steps:
        half the CPU, same game, and no spiral of death at low FPS */
@@ -17495,7 +17534,7 @@ function giveParavela(source,quiet){
 }
 function checkParavela(){
   /* safety net for every state: 3 spheres taken = paraglider, now */
-  if(!G.started||ISLAND_START.hasGlider||ISLAND_START.leftIsland)return;
+  if(!G.started||ISLAND_START.hasGlider)return;
   if(syncIslandTrials()>=3)giveParavela("controllo");
 }
 
@@ -17835,7 +17874,7 @@ function customPuzzleProgress(it,def){
       /* PARAVELA GARANTITA: on the island the sphere flies to the hero
          by itself a moment later. Solving the puzzle IS taking the
          sphere: no gate, altar step or exit timing can ever lose it. */
-      it._sphereFlyT=1.15;
+      it._sphereFlyT=0.9;
       toast("✦ Enigma risolto! ✦","La Sfera Luminosa vola da te, eroe!",3400);
       narrate("Enigma risolto! La Sfera Luminosa vola da te, eroe.");
       setObjective("✦ "+def.name+" · La Sfera Luminosa vola da te ✦");
@@ -18178,11 +18217,11 @@ function updateIsland(dt){
       it2.custom.items.forEach(function(item){
         if(item.done)return;
         var dx=G.px-item.x,dz=G.pz-item.z,d2=dx*dx+dz*dz;
-        if(item.kind==="orb"&&d2<9.5&&G.py>=item.y-2.0&&G.py<item.y+1.4){ /* reach the orb from the steps/top, not from the floor */
+        if(item.kind==="orb"&&d2<12.5&&G.py>=item.y-2.3&&G.py<item.y+1.4){ /* reach the orb from the steps/top, not from the floor */
           item.done=true;item.mesh.visible=false;
           burst(item.x,item.y,item.z,def2.theme.glow,34,3.8,0.9,2.5,2.8);
           customPuzzleProgress(it2,def2);
-        }else if(item.kind==="brazier"&&d2<11&&G.py<2.8){
+        }else if(item.kind==="brazier"&&d2<14&&G.py<2.8){
           item.done=true;item.flame.visible=true;it2.flames.push(item.flame);
           burst(item.x,2.8,item.z,0xff9d3c,36,3.4,0.9,2,3);
           customPuzzleProgress(it2,def2);
@@ -21610,7 +21649,7 @@ var NEAR_GRASS=(function(){
   var colTmp=new THREE.Color();
   seeds.forEach(function(sd,idx){
     /* mostly fresh green, some golden sunlit tufts woven through */
-    if(idx%7===0)mesh.setColorAt(idx,colTmp.setHSL(0.13+rnd()*0.03,0.55,0.78+rnd()*0.18));
+    if(idx%5===0)mesh.setColorAt(idx,colTmp.setHSL(0.13+rnd()*0.03,0.55,0.78+rnd()*0.18));
     else mesh.setColorAt(idx,colTmp.setHSL(0.26+rnd()*0.05,0.46,0.72+rnd()*0.26));
   });
   if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
@@ -22443,6 +22482,186 @@ updateGraphics=function(dt){
   }
 };
 
+/* ================================================================
+   NUOVA FASE — FLUIDO, LUMINOSO, FISICA VERA
+   Sentiero di lucciole dorate dalla casetta all'altare, arco di
+   fiori al cancello del giardino, ghirlanda luminosa in casetta
+   e pini veri sulle montagne. Tutto instanziato: poche chiamate
+   di disegno, tanta bellezza, telefono leggero.
+   ================================================================ */
+G.stats.lucciole=0;
+QUESTS.push(
+ {id:"lucciole",ico:"✨",name:"Il sentiero delle lucciole",
+  desc:"Esci dalla casetta e segui le lucciole dorate ✨ fino all'altare del Saggio sull'Isola del Risveglio.",
+  goal:1,cur:function(){return G.stats.lucciole||0;},
+  reward:"gems",amount:25,done:false}
+);
+/* ---- pini veri sulle montagne ---- */
+var FASE_PINES=(function(){
+  var spots=[],tries=0;
+  var avoid=[[CASTLE.x,CASTLE.z,30],[TOWER.x,TOWER.z,18],
+    [CALBARICO.x,CALBARICO.z,30],[VILLAGE.x,VILLAGE.z,28],
+    [FARM.x,FARM.z,24],[CAMP.x,CAMP.z,20],[STONES.x,STONES.z,20]];
+  SHRINES.forEach(function(sh){avoid.push([sh.x,sh.z,18]);});
+  CUSTOM_SHRINES.forEach(function(d){if(!d.island)avoid.push([d.x,d.z,16]);});
+  COLOSSI.forEach(function(c){avoid.push([c.cfg.x,c.cfg.z,22]);});
+  while(spots.length<240&&tries<16000){
+    tries++;
+    var x=rr(-172,172),z=rr(-172,172),r=Math.sqrt(x*x+z*z);
+    if(r<34||r>170)continue;
+    var h=heightAt(x,z);
+    if(h<9||h>25)continue;
+    var sl=slopeAt(x,z);
+    if(sl<0.22||sl>1.05)continue;
+    if(pathDist(x,z)<4.5)continue;
+    var bad=false;
+    for(var ai=0;ai<avoid.length;ai++){
+      if(dist2(x,z,avoid[ai][0],avoid[ai][1])<avoid[ai][2]*avoid[ai][2]){
+        bad=true;break;
+      }
+    }
+    if(bad)continue;
+    spots.push([x,z,h]);
+  }
+  var n=Math.max(1,spots.length);
+  var trunkI=new THREE.InstancedMesh(
+    new THREE.CylinderGeometry(0.16,0.3,1.7,7),
+    new THREE.MeshLambertMaterial({color:0x6e4a2e,map:woodTex}),n);
+  var coneI=new THREE.InstancedMesh(
+    new THREE.ConeGeometry(1.55,3.6,9),
+    new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}),n);
+  var cone2I=new THREE.InstancedMesh(
+    new THREE.ConeGeometry(1.05,2.6,9),
+    new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}),n);
+  var colTmp=new THREE.Color();
+  spots.forEach(function(p,idx){
+    var s=rr(0.85,1.5),rot=rnd()*6.28;
+    dummy.rotation.set(0,rot,0);
+    dummy.position.set(p[0],p[2]+0.8*s,p[1]);
+    dummy.scale.set(s,s,s);dummy.updateMatrix();
+    trunkI.setMatrixAt(idx,dummy.matrix);
+    dummy.position.set(p[0],p[2]+3.1*s,p[1]);
+    dummy.updateMatrix();coneI.setMatrixAt(idx,dummy.matrix);
+    dummy.position.set(p[0],p[2]+4.7*s,p[1]);
+    dummy.updateMatrix();cone2I.setMatrixAt(idx,dummy.matrix);
+    /* deep green low, blue-green and snowy higher up */
+    if(p[2]>19&&rnd()<0.5)colTmp.setHSL(0.42,0.32,0.62+rnd()*0.14);
+    else colTmp.setHSL(0.36+rnd()*0.05,0.5,0.3+rnd()*0.13);
+    coneI.setColorAt(idx,colTmp);
+    cone2I.setColorAt(idx,colTmp.offsetHSL(0,0,0.05));
+    addObstacle(p[0],p[1],0.55,p[2]+5.6*s);
+  });
+  [trunkI,coneI,cone2I].forEach(function(m){
+    m.instanceMatrix.needsUpdate=true;
+    if(m.instanceColor)m.instanceColor.needsUpdate=true;
+    m.castShadow=true;scene.add(m);
+    (window.__chunkMeshes=window.__chunkMeshes||[])
+      .push({mesh:m,cell:85});
+  });
+  return {count:spots.length};
+})();
+/* ---- sentiero di lucciole dorate: casetta -> altare ---- */
+var FASE_FIREFLIES=(function(){
+  var N=150,arr=new Float32Array(N*3),base=[],phase=[];
+  var ax=HOUSE.doorOut.x,az=HOUSE.doorOut.z;
+  var bx=ISLAND_START.x,bz=ISLAND_START.z+2;
+  var cx2=ISLAND_START.altar.x,cz2=ISLAND_START.altar.z;
+  for(var i=0;i<N;i++){
+    var t=i/(N-1),u=1-t;
+    var x=u*u*ax+2*u*t*bx+t*t*cx2+rr(-1.6,1.6);
+    var z=u*u*az+2*u*t*bz+t*t*cz2+rr(-1.6,1.6);
+    var y=ISLAND_START.y+rr(0.7,2.6);
+    base.push([x,y,z]);phase.push(rnd()*6.28);
+    arr[i*3]=x;arr[i*3+1]=y;arr[i*3+2]=z;
+  }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.BufferAttribute(arr,3));
+  var pts=new THREE.Points(geo,new THREE.PointsMaterial({map:DOT_TEX,
+    alphaTest:0.01,color:0xffd94d,size:0.46,transparent:true,opacity:0.9,
+    depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true}));
+  pts.frustumCulled=false;scene.add(pts);
+  return {pts:pts,base:base,phase:phase,arr:arr};
+})();
+/* ---- arco di fiori al cancello del giardino ---- */
+(function flowerArch(){
+  var gx=HOUSE.housePos.x+8.4,gz=HOUSE.housePos.z,gy=ISLAND_START.y;
+  var g=new THREE.Group();g.position.set(gx,gy,gz);scene.add(g);
+  var arch=new THREE.Mesh(new THREE.TorusGeometry(2.35,0.15,7,24,Math.PI),
+    new THREE.MeshLambertMaterial({color:0x7a5230,map:woodTex}));
+  arch.rotation.y=Math.PI/2;arch.position.y=0.15;arch.castShadow=true;
+  g.add(arch);
+  [-2.35,2.35].forEach(function(off){
+    cyl(0.13,0.17,0.9,0x7a5230,0,0.45,off,g,8);
+    addObstacle(gx,gz+off,0.3,gy+2.6);
+  });
+  var fl=new THREE.InstancedMesh(new THREE.SphereGeometry(0.19,8,6),
+    new THREE.MeshLambertMaterial({emissive:0x442200,emissiveIntensity:0.35}),36);
+  var colTmp=new THREE.Color(),cols=[0xff5d7a,0xffd94d,0xff8ac2,0xffffff,0xb78bff,0xff9d4d];
+  for(var i=0;i<36;i++){
+    var a=Math.PI*(i/35);
+    dummy.position.set(rr(-0.14,0.14),0.15+Math.sin(a)*2.35,Math.cos(a)*2.35);
+    dummy.rotation.set(0,0,0);
+    var sc=rr(0.8,1.3);dummy.scale.set(sc,sc,sc);dummy.updateMatrix();
+    fl.setMatrixAt(i,dummy.matrix);
+    fl.setColorAt(i,colTmp.setHex(cols[i%cols.length]));
+  }
+  fl.instanceMatrix.needsUpdate=true;
+  if(fl.instanceColor)fl.instanceColor.needsUpdate=true;
+  g.add(fl);
+  legendAnim.arcoFiori=[{group:g}];
+})();
+/* ---- ghirlanda luminosa nella casetta ---- */
+var FASE_GARLAND=(function(){
+  var g=new THREE.Group();
+  g.position.set(HOUSE.cx,0,HOUSE.cz);
+  HOUSE.it.group.add(g);
+  var cols=[0xff5d7a,0xffd94d,0x53c8ff,0x7ee08a,0xff9d4d,0xb78bff];
+  [[-6.5,6.5,-2.5],[6.5,-6.5,2.8]].forEach(function(row,ri){
+    for(var i=0;i<=16;i++){
+      var t=i/16;
+      var x=lerp(row[0],row[1],t);
+      var y=5.15-Math.sin(t*Math.PI)*0.85;
+      var bulb=sph(0.15,cols[(i+ri*3)%cols.length],x,y,row[2],g,9,7);
+      bulb.material=new THREE.MeshLambertMaterial({
+        color:cols[(i+ri*3)%cols.length],
+        emissive:cols[(i+ri*3)%cols.length],emissiveIntensity:1.15});
+      bulb.castShadow=false;
+    }
+  });
+  legendAnim.ghirlanda=[{group:g}];
+  return g;
+})();
+/* ---- vita della nuova fase ---- */
+var _updateGraphicsFase=updateGraphics;
+updateGraphics=function(dt){
+  _updateGraphicsFase(dt);
+  var t=G.time;
+  var showF=G.inside<0&&!ISLAND_START.leftIsland&&QUALITY.tier<4;
+  FASE_FIREFLIES.pts.visible=showF;
+  if(showF){
+    var arr=FASE_FIREFLIES.arr;
+    for(var i=0;i<FASE_FIREFLIES.base.length;i++){
+      var b=FASE_FIREFLIES.base[i],ph=FASE_FIREFLIES.phase[i];
+      arr[i*3]=b[0]+Math.sin(t*1.3+ph)*0.55;
+      arr[i*3+1]=b[1]+Math.sin(t*2.1+ph*1.7)*0.38;
+      arr[i*3+2]=b[2]+Math.cos(t*1.1+ph)*0.55;
+    }
+    FASE_FIREFLIES.pts.geometry.attributes.position.needsUpdate=true;
+    FASE_FIREFLIES.pts.material.opacity=0.72+Math.sin(t*2.6)*0.24;
+  }
+  if(G.inside===11)
+    FASE_GARLAND.rotation.z=Math.sin(t*0.9)*0.012;
+  if(G.started&&G.inside<0&&!G.stats.lucciole&&
+     dist2(G.px,G.pz,ISLAND_START.altar.x,ISLAND_START.altar.z)<81&&
+     Math.abs(G.py-ISLAND_START.y)<7){
+    G.stats.lucciole=1;
+    toast("✨ Sentiero delle lucciole completato!",
+      "Sei arrivato all'altare del Saggio: +25 gemme ◆",3800);
+    narrate("Hai seguito le lucciole dorate fino all'altare del Saggio, eroe.");
+    checkQuests();
+  }
+};
+
 LEGEND_READY=true;
 refreshHUD();
 
@@ -22484,7 +22703,12 @@ window.__game={G:G,renderer:renderer,scene:scene,camera:camera,QUALITY:QUALITY,
   collideObstacles:collideObstacles,obstaclesNear:obstaclesNear,
   QUESTS:QUESTS,COLOSSI:COLOSSI,CALBARICO:CALBARICO,NPCS:NPCS,
   updatePlayer:updatePlayer,tryGlide:tryGlide,tryAttack:tryAttack,
-  syncIslandTrials:syncIslandTrials,giveParavela:giveParavela,checkParavela:checkParavela};
+  syncIslandTrials:syncIslandTrials,giveParavela:giveParavela,checkParavela:checkParavela,
+  completeShrine:completeShrine,customPuzzleProgress:customPuzzleProgress,
+  updateIsland:updateIsland,shrineLift:shrineLift,HOUSE:HOUSE,
+  applyQuality:applyQuality,qualityTick:qualityTick,narrate:narrate,
+  beginChapter:beginChapter,FASE_PINES:FASE_PINES,
+  FASE_FIREFLIES:FASE_FIREFLIES,exitHouse:exitHouse};
 var __btnStart=document.getElementById("btnStart");
 __btnStart.disabled=false;
 __btnStart.textContent="▶ GIOCA";
